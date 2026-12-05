@@ -181,7 +181,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;justify-conte
 .o2{width:38vw;height:38vw;max-width:520px;max-height:520px;background:#22d3ee;opacity:.18;bottom:-12vw;left:-10vw}
 .center h2,.final h2{background:linear-gradient(100deg,#fff 30%,#67e8f9 50%,#fff 70%);background-size:250% 100%;background-position:calc(var(--sh,0)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .fcard,.pillar,.step,.vframe{will-change:translate}
-.stage{will-change:translate,scale,opacity}
+.stage{will-change:transform,opacity}
 .center h2,.final h2{animation:shim 5s ease-in-out infinite alternate}@keyframes shim{to{background-position:calc(var(--sh,0)*100% + 60%) 0}}
 .hero{position:relative}
 .herobg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;justify-conte
 @media(max-width:900px){
  .hero{flex-direction:column;align-items:stretch;padding-bottom:0}
  .hero .wrap{width:100%}
- .hero .stage{translate:none!important;filter:none!important;transform:none!important;margin-bottom:9rem;position:relative;z-index:2;transform-origin:50% 50%}
+ .hero .stage{filter:none!important;margin-bottom:9rem;position:relative;z-index:2;transform-origin:50% 50%}
  .hero .wrap{order:1}.herobg{order:2;position:relative;inset:auto;width:100%;z-index:1;margin-top:0}
  .herobg img{position:static;width:100%;height:auto;display:block}
 }
@@ -222,12 +222,12 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;justify-conte
 .wa{left:auto!important;right:18px!important;inset-inline-end:auto!important;bottom:18px;background:#25D366!important;color:#fff!important;box-shadow:0 8px 28px rgba(37,211,102,.55)!important;animation:wapulse 2.4s infinite}
 .wa svg{width:32px;height:32px}
 @keyframes wapulse{0%{box-shadow:0 8px 28px rgba(37,211,102,.55),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 8px 28px rgba(37,211,102,.55),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 8px 28px rgba(37,211,102,.55),0 0 0 0 rgba(37,211,102,0)}}
-.herofill{position:absolute;left:3%;bottom:6.5rem;width:min(38vw,500px);z-index:2;text-align:right}
-.herofill h3{font-size:1.44rem;color:var(--cy3);margin-bottom:.55rem;font-weight:600;line-height:1.25}
-.herofill p{margin:0 0 .45rem;font-size:1.15rem;line-height:1.6;color:#c6d5dd}
+.herofill{position:absolute;left:3%;bottom:6.5rem;width:min(42vw,560px);z-index:2;text-align:right}
+.herofill h3{font-size:1.75rem;color:var(--cy3);margin-bottom:.6rem;font-weight:600;line-height:1.25}
+.herofill p{margin:0 0 .5rem;font-size:1.3125rem;line-height:1.6;color:#c6d5dd}
 .herofill p:last-child{margin-bottom:0}
 .herofill p b{color:#fff;font-weight:600}
-@media(max-width:900px){.herofill{position:static;order:1;width:auto;max-width:34rem;margin:2.2rem auto 1.6rem;padding:0 1.3rem;text-align:center}.herofill h3{text-align:center;font-size:1.2rem}.herofill p{font-size:1.05rem;line-height:1.7}}
+@media(max-width:900px){.herofill{position:static;order:1;width:auto;max-width:34rem;margin:2.2rem auto 1.6rem;padding:0 1.3rem;text-align:center}.herofill h3{text-align:center;font-size:1.5rem}.herofill p{font-size:1.25rem;line-height:1.65}}
 .rv{transition:opacity .6s,transform .6s}
 @media(max-width:900px){.final{padding:3.2rem 0}footer{padding:2rem 0 2.4rem}.final .box{padding:2.6rem 1.2rem}.final .cta{margin-top:1.4rem}}
 @media(max-width:900px){.hero .stage{margin-top:0!important}.herofill{margin:2.6rem auto 1.4rem}}
@@ -302,7 +302,7 @@ h1,h2,h3,h4,p,summary,.tag,.sub,.lead{overflow-wrap:break-word}
       <p class="lead">المريض يحجز ويعرف دوره وميعاده في ثواني، والشات يرد عليه على طول.</p>
       <div class="cta">
         <a class="btn pri" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%2015%20%D9%8A%D9%88%D9%85%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7">ابدأ 15 يوم ببلاش دلوقتي ←</a>
-        <a class="btn gho" href="https://is.gd/lenkx_c2">احجز كأنك مريض</a>
+        <a class="btn gho" href="https://is.gd/lenkx_c2">جرب بنفسك تحجز زي البيشنت</a>
       </div>
       <div class="trust"><span><b>15 يوم</b> تجربة مجانية</span><span><b>إعداد أول مرة</b> مجانًا</span><span>من غير <b>اشتراكات توكنز</b></span></div>
     </div>
@@ -496,19 +496,18 @@ function scrollFx(t){
   if(framed){vy+=(vyT-vy)*.2;vh+=(vhT-vh)*.2}
   const H=curH(),y=curY(),mx=document.documentElement.scrollHeight-H,h=Math.min(1,Math.max(0,y/H)),amp=(rm?.5:1)*(innerWidth<700?22:46);
   bar.style.setProperty('--p',(mx>0?Math.min(1,y/mx):0).toFixed(4));
-  // phone mockup scroll depth (desktop only: on mobile the phone sits in flow right above the hero note)
+  // phone mockup scroll depth: full range inside the first ~520px of hero scroll, driven by transform
   const heroEl=document.querySelector('.hero');
   if(heroEl){
     const hr=heroEl.getBoundingClientRect();
-    const ph=Math.max(0,Math.min(1,-hr.top/Math.max(1,hr.height)));
+    const span=innerWidth>900?520:480;
+    const ph=Math.max(0,Math.min(1,-hr.top/span));
     if(innerWidth>900){
-      stage.style.translate='0 '+(110*ph).toFixed(1)+'px';
-      stage.style.scale=(1-.10*ph).toFixed(3);
+      stage.style.transform='translateY('+(110-70*ph).toFixed(1)+'px) scale('+(1-.26*ph).toFixed(3)+')';
       stage.style.opacity='';
     }else{
-      stage.style.translate='';
-      stage.style.scale=(1-.14*ph).toFixed(3);
-      stage.style.opacity=(1-.35*ph).toFixed(3);
+      stage.style.transform='translateY(0px) scale('+(1-.35*ph).toFixed(3)+')';
+      stage.style.opacity=(1-.65*ph).toFixed(3);
     }
   }
   const amb=rm?0:Math.sin((t||0)/2600);
