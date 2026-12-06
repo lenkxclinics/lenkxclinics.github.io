@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08101c">
+<title>إدارة لينكX · LENKX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070e18;--card:rgba(255,255,255,.045);--line:rgba(120,220,215,.16);--line2:rgba(255,255,255,.08);--tx:#eef6ff;--mut:#8ba1bb;--t:#25e0d2;--amber:#f5b642;--green:#34d399;--red:#fb7185;--blue:#6aa8ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:'Noto Naskh Arabic',Tahoma,serif;font-size:16px}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(37,224,210,.12),transparent 60%),radial-gradient(700px 420px at 10% 0%,rgba(106,168,255,.08),transparent 60%),linear-gradient(180deg,#081120,#060c15 60%,#060b13)}
+button{font-family:inherit;cursor:pointer}a{color:var(--t);text-decoration:none}
+.hide{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 70px}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:14px 2px 10px;background:linear-gradient(180deg,rgba(8,17,32,.98),rgba(8,17,32,.72) 70%,transparent);backdrop-filter:blur(8px)}
+.logo{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:#04222a;background:linear-gradient(180deg,#3ae9dc,#12bdb6);flex:0 0 auto;font-size:15px}
+.barT{flex:1;min-width:0}.barT b{display:block;font-size:18px}.barT span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.h{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 6px}
+.h b{font-size:17px}.h span{font-size:12.5px;color:var(--mut)}
+.muted{color:var(--mut);font-size:13px;line-height:1.8}
+.hint{color:var(--mut);font-size:12.5px;line-height:1.7}
+.btn{border:0;border-radius:13px;padding:11px 14px;font-size:14.5px;font-weight:700;background:linear-gradient(180deg,#3ae9dc,#12bdb6);color:#04222a}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx)}
+.btn.dark{background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--tx)}
+.btn.red{background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.35);color:#ffc2cb}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.btn.wide{width:100%;display:block}
+.btn[disabled]{opacity:.5}
+.rowA{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.chip.on{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+.chip.off{color:var(--amber);border-color:rgba(245,182,66,.4);background:rgba(245,182,66,.1)}
+.chip.dead{color:var(--red);border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.1)}
+.chip.paid{color:var(--t);border-color:rgba(37,224,210,.4);background:rgba(37,224,210,.1)}
+.fld{margin:10px 0}.fld label{display:block;font-size:13px;color:var(--mut);margin:0 2px 6px}
+.fld input,.fld select,.fld textarea{width:100%;background:#0a1420;color:var(--tx);border:1px solid #22314a;border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sw:last-child{border-bottom:0}.sw b{font-size:15px;font-weight:600}
+.sw .t{width:50px;height:29px;border-radius:999px;background:#22314a;border:0;position:relative;flex:0 0 auto}
+.sw .t:after{content:'';position:absolute;top:3px;right:3px;width:23px;height:23px;border-radius:50%;background:#8ba1bb;transition:.15s}
+.sw .t.on{background:rgba(37,224,210,.35)}.sw .t.on:after{right:24px;background:var(--t)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
+.stat{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:21px;line-height:1.2}.stat span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.stat.g b{color:var(--t)}.stat.a b{color:var(--amber)}.stat.b b{color:var(--blue)}.stat.r b{color:var(--red)}
+.cgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.cgrid{grid-template-columns:1fr 1fr}}
+.tabs2{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}
+.tabs2 button{border:1px solid var(--line2);background:var(--card);color:var(--mut);border-radius:999px;padding:8px 15px;font-size:13.5px;white-space:nowrap}
+.tabs2 button.on{background:rgba(37,224,210,.14);border-color:rgba(37,224,210,.45);color:var(--t);font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+.kv:last-child{border-bottom:0}.kv span{color:var(--mut)}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,7,13,.65);display:none;align-items:flex-start;justify-content:center;padding:50px 14px;overflow:auto}
+.sheet.on{display:flex}
+.sheetBox{width:100%;max-width:560px;background:#0a1626;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.gate{max-width:400px;margin:0 auto;padding:60px 18px}
+.gate h2{text-align:center;font-size:22px;margin:10px 0 4px}
+.gate p{text-align:center;color:var(--mut);font-size:13.5px;margin:0 0 16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f2130;border:1px solid var(--line);color:var(--tx);padding:11px 18px;border-radius:14px;font-size:14px;z-index:90;display:none;max-width:90vw;text-align:center}
+.toast.on{display:block}
+.empty{text-align:center;color:var(--mut);font-size:13.5px;padding:26px 10px}
+.note{background:rgba(245,182,66,.08);border:1px solid rgba(245,182,66,.3);color:#ffd98a;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.7;margin:10px 0}
+.affrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+</style></head><body>
+
+<div id="gate" class="gate">
+  <div style="text-align:center"><div class="logo" style="margin:0 auto;width:56px;height:56px;font-size:17px">LENKX</div></div>
+  <h2>إدارة لينكX</h2>
+  <p>كل العيادات · التفعيل والإيقاف · الاشتراكات · المسوّقين</p>
+  <div class="card">
+    <div class="fld"><label>الرقم السري للإدارة</label><input id="pin" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn wide" id="loginBtn">دخول</button>
+    <div class="hint" id="gateMsg" style="text-align:center;color:#fb7185;min-height:20px;margin-top:8px"></div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="wrap">
+    <header class="bar">
+      <div class="logo">LX</div>
+      <div class="barT"><b>إدارة لينكX</b><span id="subT">كل العيادات</span></div>
+      <button class="btn ghost sm" id="refBtn">تحديث</button>
+    </header>
+    <div id="demoNote"></div>
+    <div class="tabs2" id="tabs2">
+      <button data-tab="clinics" class="on">العيادات</button>
+      <button data-tab="aff">المسوّقين</button>
+      <button data-tab="ops">التشغيل</button>
+    </div>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="sheet" class="sheet"><div class="sheetBox" id="sheetBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwjD3_VL5X9JuhxHAMAe7lJp8x2rUgDQT49hBXIYDbu3LCYRBEdSn1z_Khl5YXeG03Wtg/exec';
+var QS=new URLSearchParams(location.search);
+var DEMO=QS.get('demo')==='1';
+var PIN='',CBN=0,CLINICS=[],TAB='clinics',OPS='';
+var ST={active:'شغالة',stopped:'موقوفة',deleted:'محذوفة',cancelled:'ملغية (حذف بعد 30 يوم)',purged:'اتحذفت بياناتها',dreqd:'طلب بيانات'};
+var FEATN=[['wa','التحديث (واتساب API)'],['rx','روشتات'],['inv','فواتير'],['stk','مخزون'],['dict','إملاء صوتي']];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return (Math.round(Number(n)||0)).toLocaleString('en-US')}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){e.classList.remove('on')},3000)}
+function api(a,cb){var n='acb'+(++CBN),s=document.createElement('script');s.crossOrigin='anonymous';
+ window[n]=function(r){try{delete window[n]}catch(e){}if(s.parentNode)s.parentNode.removeChild(s);cb(r||{ok:false})};
+ s.onerror=function(){try{delete window[n]}catch(e){}if(s.parentNode)s.parentNode.removeChild(s);cb({ok:false,error:'net'})};
+ s.src=API+'?api=adminapi&callback='+n+'&a='+encodeURIComponent(JSON.stringify(a));document.head.appendChild(s)}
+function guard(){if(DEMO){toast('وضع المعاينة: التعديل متقفل. افتح اللينك من غير demo=1 عشان تنفّذ فعلاً.');return false}return true}
+function stChip(st){var c=(st==='active')?'on':((st==='stopped'||st==='cancelled')?'off':'dead');return '<span class="chip '+c+'">'+esc(ST[st]||st)+'</span>'}
+
+function doLogin(){var p=$('pin').value.trim();if(!p)return;
+ $('gateMsg').textContent='جاري التحقق...';
+ api({act:'list',pin:p,all:false},function(r){
+  if(!r.ok){$('gateMsg').textContent=(r.error==='locked')?'مقفول 10 دقايق بعد محاولات غلط':(r.error==='setup')?'الإدارة لسه مالهاش رقم سري':(r.error==='net'?'مشكلة اتصال':'الرقم السري غلط');return}
+  PIN=p;try{sessionStorage.setItem('lkAdminPin',p)}catch(e){}
+  CLINICS=r.clinics||[];$('gate').classList.add('hide');$('app').classList.remove('hide');render()})}
+$('loginBtn').onclick=doLogin;
+$('refBtn').onclick=function(){reload()};
+function reload(cb){if(!PIN)return;api({act:'list',pin:PIN,all:false},function(r){
+ if(r.ok){CLINICS=r.clinics||[];render();cb&&cb()}else toast('فشل التحديث')})}
+$('tabs2').onclick=function(e){var b=e.target.closest('button');if(!b)return;TAB=b.getAttribute('data-tab');
+ [].forEach.call(document.querySelectorAll('[data-tab]'),function(x){x.classList.toggle('on',x===b)});render()};
+function render(){
+ $('subT').textContent=(TAB==='aff')?'المسوّقين والعمولات':((TAB==='ops')?'التشغيل والصيانة':'كل العيادات ('+CLINICS.length+')');
+ $('demoNote').innerHTML=DEMO?'<div class="note">وضع المعاينة — القائمة بتتقرا من النظام الحقيقي، بس كل أزرار التعديل مقفولة. عشان تجرّب فعلياً، افتح اللينك من غير <span dir="ltr">demo=1</span> وادخل الرقم السري.</div>':'';
+ $('view').innerHTML=(TAB==='aff')?vAff():((TAB==='ops')?vOps():vClinics());bind()}
+
+/* ---------- clinics ---------- */
+function vClinics(){
+ var live=CLINICS.filter(function(c){return c.status==='active'}).length;
+ var wa=CLINICS.filter(function(c){return (c.feats||{}).wa}).length;
+ var exp=CLINICS.filter(function(c){return c.bill&&!c.bill.exempt&&(c.bill.left||0)<=0&&c.status==='active'}).length;
+ var h='<div class="stats">'
+ +'<div class="stat g"><b>'+live+'</b><span>عيادة شغالة</span></div>'
+ +'<div class="stat b"><b>'+CLINICS.length+'</b><span>إجمالي العيادات</span></div>'
+ +'<div class="stat a"><b>'+wa+'</b><span>عليها التحديث</span></div>'
+ +'<div class="stat r"><b>'+exp+'</b><span>عدادها خلص</span></div></div>';
+ h+='<div class="card"><div class="h" style="margin:0 0 8px"><b>إضافة عيادة</b><span>بإيميل العيادة</span></div>'
+ +'<div class="two"><div class="fld"><label>اسم العيادة</label><input id="newName" placeholder="عيادة ..."></div>'
+ +'<div class="fld"><label>إيميل العيادة (Gmail)</label><input id="newEmail" placeholder="clinic@gmail.com" dir="ltr"></div></div>'
+ +'<button class="btn" id="addBtn">أضف العيادة</button>'
+ +'<div class="hint" style="margin-top:8px">بتتعمل بشيت على إيميل العيادة، وبيوصلها إيميل ترحيب ولينك تحدد بيه الرقم السري.</div></div>';
+ h+='<div class="h"><b>العيادات</b><span>اضغط على عيادة للتفاصيل</span></div><div class="cgrid">';
+ if(!CLINICS.length)h+='<div class="empty">مفيش عيادات</div>';
+ CLINICS.forEach(function(c,i){var b=c.bill||{},f=c.feats||{};
+  h+='<div class="card" data-open="'+i+'"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">'
+  +'<div style="min-width:0"><b style="font-size:16.5px">'+esc(c.name||c.id)+'</b>'
+  +'<div class="hint" dir="ltr" style="text-align:right">'+esc(c.id)+' · '+esc(c.email||'بدون إيميل')+'</div></div>'
+  +stChip(c.status)+'</div>'
+  +'<div class="rowA" style="margin-top:9px">'
+  +(f.wa?'<span class="chip paid">التحديث مفعّل</span>':'<span class="chip">التحديث مقفول</span>')
+  +(b.exempt?'<span class="chip">بدون عداد</span>':'<span class="chip '+((b.left||0)>0?'on':'off')+'">'+((b.left||0))+' يوم</span>')
+  +(c.sh==='ok'?'<span class="chip on">الشيت متاح</span>':(c.sh==='none'?'<span class="chip dead">الشيت مش متاح</span>':(c.sh==='noemail'?'<span class="chip dead">بدون إيميل</span>':'')))
+  +(c.maxDocs?'<span class="chip">حد '+c.maxDocs+' طبيب</span>':'')
+  +'</div>'
+  +'<div class="rowA" style="margin-top:10px">'
+  +'<button class="btn sm '+(c.status==='active'?'red':'')+'" data-act="'+(c.status==='active'?'stop':'run')+'" data-id="'+esc(c.id)+'">'+(c.status==='active'?'إيقاف':'تشغيل')+'</button>'
+  +'<button class="btn sm ghost" data-open="'+i+'">التفاصيل</button>'
+  +(c.sheetUrl?'<a href="'+esc(c.sheetUrl)+'" target="_blank" rel="noopener"><button class="btn sm ghost">الشيت</button></a>':'')
+  +'</div></div>'});
+ h+='</div>';
+ return h}
+function bind(){
+ var ab=$('addBtn');if(ab)ab.onclick=addClinic;
+ [].forEach.call(document.querySelectorAll('[data-act]'),function(b){b.onclick=function(e){
+  e.stopPropagation();var a=b.getAttribute('data-act'),id=b.getAttribute('data-id');
+  if(!guard())return;
+  if(a==='stop'&&!confirm('إيقاف العيادة '+id+'؟ الحجز بيتوقف.'))return;
+  api({act:a,pin:PIN,id:id},function(r){toast(r.ok?'تم':'فشل: '+(r.error||''));reload()})}});
+ [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.onclick=function(e){
+  e.stopPropagation();openClinic(CLINICS[+b.getAttribute('data-open')])}});
+ [].forEach.call(document.querySelectorAll('[data-ops]'),function(b){b.onclick=function(){
+  if(!guard())return;var a=b.getAttribute('data-ops');b.disabled=true;
+  api({act:a,pin:PIN},function(r){b.disabled=false;
+   $('opsOut').innerHTML='<div class="kv"><span>'+esc(a)+'</span><b>'+(r.ok?'تم ✓':'فشل: '+esc(r.error||''))+'</b></div>'
+    +(r.url?'<div class="hint" dir="ltr" style="text-align:right;word-break:break-all">'+esc(r.url)+'</div>':'')})}});
+ var cp=$('chPin');if(cp)cp.onclick=function(){var p=$('newAdminPin').value.trim();
+  if(p.length<6){toast('6 حروف/أرقام على الأقل');return}if(!guard())return;
+  api({act:'chpin',pin:PIN,newpin:p},function(r){if(r.ok){PIN=p;try{sessionStorage.setItem('lkAdminPin',p)}catch(e){}toast('اتغير ✓')}else toast('فشل')})}}
+function addClinic(){var nm=$('newName').value.trim(),em=$('newEmail').value.trim();
+ if(!nm||!em){toast('اكتب الاسم والإيميل');return}
+ if(!guard())return;
+ $('addBtn').disabled=true;
+ api({act:'add',pin:PIN,email:em,name:nm},function(r){$('addBtn').disabled=false;
+  if(r.ok){toast('تمت الإضافة'+(r.shared?' والشيت اتشارك':' — لكن مشاركة الشيت فشلت'));reload()}
+  else toast('فشل: '+(r.error||''))})}
+
+/* ---------- clinic detail ---------- */
+function openClinic(c){if(!c)return;var b=c.bill||{},f=c.feats||{};
+ var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:18px">'+esc(c.name||c.id)+'</b>'
+ +'<button class="btn sm ghost" id="shClose">إغلاق</button></div>'
+ +'<div class="kv"><span>الكود</span><b dir="ltr">'+esc(c.id)+'</b></div>'
+ +'<div class="kv"><span>إيميل العيادة</span><b dir="ltr">'+esc(c.email||'—')+'</b></div>'
+ +'<div class="kv"><span>الحالة</span><b>'+esc(ST[c.status]||c.status)+'</b></div>'
+ +'<div class="kv"><span>الأيام المتبقية</span><b>'+(b.exempt?'بدون عداد':((b.left||0)+' يوم'))+'</b></div>'
+ +'<div class="kv"><span>الوصول للشيت</span><b>'+(c.sh==='ok'?'متاح':(c.sh==='none'?'ناقص':(c.sh==='noemail'?'بدون إيميل':'غير معروف')))+'</b></div>'
+ +'<div class="kv"><span>حد الأطباء</span><b>'+(c.maxDocs||'بدون حد')+'</b></div>'
+ +'<div class="h" style="margin:14px 0 4px"><b>الاشتراك</b></div>'
+ +'<div class="rowA"><button class="btn sm" data-a="paid">استلمت الدفع +30 يوم</button>'
+ +'<button class="btn sm ghost" data-a="exempt">'+(b.exempt?'إرجاع العداد':'بدون عداد')+'</button>'
+ +'<button class="btn sm ghost" data-a="pinlink">لينك الرقم السري</button>'
+ +'<button class="btn sm ghost" data-a="resend">إعادة إيميل الترحيب</button></div>'
+ +'<div class="fld" style="margin-top:10px"><label>ضبط العداد (أيام من النهاردة)</label><div class="rowA">'
+ +'<input id="daysNum" inputmode="numeric" placeholder="مثال 30" style="flex:1"><button class="btn sm" id="daysSet">اضبط</button></div></div>'
+ +'<div class="h" style="margin:14px 0 4px"><b>الإضافات المدفوعة</b></div>'
+ +FEATN.map(function(m){return'<div class="sw"><b>'+m[1]+'</b><button class="t '+(f[m[0]]?'on':'')+'" data-feat="'+m[0]+'" data-on="'+(f[m[0]]?0:1)+'"></button></div>'}).join('')
+ +'<div class="h" style="margin:14px 0 4px"><b>أطباء العيادة</b></div><div id="adDocs"><div class="hint">جاري التحميل...</div></div>'
+ +'<div class="h" style="margin:14px 0 4px"><b>إجراءات</b></div>'
+ +'<div class="rowA"><button class="btn sm red" data-a="cancel">إلغاء العيادة</button>'
+ +'<button class="btn sm red" data-a="purge">حذف البيانات</button></div>';
+ $('sheetBox').innerHTML=h;$('sheet').classList.add('on');
+ $('shClose').onclick=function(){$('sheet').classList.remove('on')};
+ $('sheetBox').onclick=function(e){
+  var t=e.target.closest('[data-a]');
+  if(t){var a=t.getAttribute('data-a');
+   if(!guard())return;
+   if(a==='purge'&&!confirm('حذف نهائي: شيت العيادة والمرفقات هيتحذفوا خلاص. متأكد؟'))return;
+   if(a==='cancel'&&!confirm('تحويل العيادة لحالة ملغية؟ الحذف التلقائي بعد 30 يوم.'))return;
+   api({act:a,pin:PIN,id:c.id},function(r){
+    toast(r.ok?(r.url?'اتعمل — اللينك في التوست':'تم'):'فشل: '+(r.error||''));
+    if(r.url)window.prompt('لينك الرقم السري',r.url);
+    reload();$('sheet').classList.remove('on')});return}
+  var ft=e.target.closest('[data-feat]');
+  if(ft){if(!guard())return;var mod=ft.getAttribute('data-feat'),on=ft.getAttribute('data-on');
+   api({act:'setfeat',pin:PIN,id:c.id,mod:mod,on:String(on)},function(r){
+    toast(r.ok?'اتحفظ':'فشل: '+(r.error||''));
+    if(r.ok){ft.classList.toggle('on');ft.setAttribute('data-on',on==='1'?'0':'1')}})}};
+ $('daysSet').onclick=function(){var n=$('daysNum').value.replace(/[^0-9]/g,'');if(!n)return;if(!guard())return;
+  api({act:'days',pin:PIN,id:c.id,mode:'set',n:n},function(r){toast(r.ok?('اتضبط على '+((r.bill&&r.bill.left)||n)+' يوم'):'فشل');reload()})};
+ api({act:'docs',pin:PIN,id:c.id},function(r){var box=$('adDocs');if(!box)return;
+  if(!r.ok){box.innerHTML='<div class="hint">مش قادر أجيب الأطباء</div>';return}
+  var dd=r.docs||[];
+  box.innerHTML=dd.length?dd.map(function(d){return'<div class="kv"><span>'+esc(d.name||'')
+   +'<br><span class="hint">'+esc(d.spec||'')+(d.fee?' · '+esc(d.fee)+' ج':'')+(d.ph?' · '+esc(d.ph):'')+(d.pin?' · 🔒 رقم خاص':'')+'</span></span>'
+   +'<b>'+((d.days||[]).length)+' يوم</b></div>'}).join(''):'<div class="hint">مفيش أطباء</div>';
+  box.innerHTML+='<div class="hint" style="margin-top:8px">التعديل التفصيلي للأطباء من لوحة العيادة نفسها — «الإعدادات ← الأطباء».</div>'})}
+
+/* ---------- affiliates ---------- */
+function shareLink(cid,code){return 'https://lenkx-clinic.web.app/?cl='+encodeURIComponent(cid)+(code?'&ref='+encodeURIComponent(code):'')}
+function vAff(){
+ var rate='';try{rate=localStorage.getItem('lkAffRate')||''}catch(e){}
+ return'<div class="card"><div class="h" style="margin:0 0 6px"><b>المسوّقين</b><span>عمولة عن كل عيادة</span></div>'
+ +'<div class="muted">كل مسوّق له كود في لينك صفحة العيادة (<span dir="ltr">?ref=CODE</span>)، والكود بيتسجل مع كل حجز. من هنا تشوف كل مسوّق جاب كام عيادة وكام عمولة، وتاعتمد الصرف.</div>'
+ +'<div class="fld" style="margin-top:12px"><label>نسبة العمولة (٪) — تحددها أنت</label><div class="rowA">'
+ +'<input id="affRate" inputmode="decimal" value="'+esc(rate)+'" placeholder="مفيش نسبة محددة" style="flex:1">'
+ +'<button class="btn sm" id="affSave">حفظ النسبة</button></div>'
+ +'<div class="hint" style="margin-top:6px">مفيش رقم مفترض. النسبة دي بتتطبق على العمولة المستحقة أول ما التجميع يتفعّل.</div></div></div>'
+ +'<div class="card"><div class="h" style="margin:0 0 8px"><b>لينك مشاركة لكود مسوّق</b><span>جاهز للاستخدام</span></div>'
+ +'<div class="two"><div class="fld"><label>العيادة</label><select id="affCl">'+CLINICS.filter(function(c){return c.status!=='deleted'&&c.status!=='purged'}).map(function(c){
+   return'<option value="'+esc(c.id)+'">'+esc(c.name||c.id)+'</option>'}).join('')+'</select></div>'
+ +'<div class="fld"><label>كود المسوّق</label><input id="affCode" placeholder="مثال ahmed" dir="ltr"></div></div>'
+ +'<button class="btn ghost" id="affGen">كوّن اللينك</button>'
+ +'<div id="affOut" style="margin-top:10px"></div></div>'
+ +'<div class="card"><div class="h" style="margin:0 0 6px"><b>العمولات</b><span>لسه مش متجمّعة</span></div>'
+ +'<div class="hint">جدول العمولات (كل مسوّق: عدد العيادات، المستحق، حالة الصرف، اعتماد الصرف) بيحتاج قراءة أكواد المسوّقين من شيتات كل العيادات. ده إجراء واحد في الباك إند، وبينزل مع النشر النهائي — مش هينزل قبل موافقتك على الشكل.</div>'
+ +'<div class="note">الشكل اللي جاهز: صف لكل مسوّق فيه الكود، عدد العيادات، عدد الحجوزات، المستحق، وحالة الصرف، مع زرار اعتماد. الأرقام بتظهر أول ما الإجراء يتفعّل.</div></div>'}
+function bindAff(){
+ var sv=$('affSave');if(sv)sv.onclick=function(){var v=$('affRate').value.replace(/[^0-9.]/g,'');
+  try{localStorage.setItem('lkAffRate',v)}catch(e){}toast(v?('النسبة اتسجلت: '+v+'٪'):'اتشالت النسبة')};
+ var g=$('affGen');if(g)g.onclick=function(){var cid=$('affCl').value,code=$('affCode').value.trim();
+  if(!code){toast('اكتب كود المسوّق');return}
+  var u=shareLink(cid,code);
+  $('affOut').innerHTML='<div class="hint">لينك المشاركة:</div><div class="hint" dir="ltr" style="text-align:right;word-break:break-all;color:var(--t)">'+esc(u)+'</div>'
+   +'<a href="'+esc(u)+'" target="_blank" rel="noopener"><button class="btn sm ghost" style="margin-top:8px">افتح اللينك</button></a>'}}
+
+/* ---------- ops ---------- */
+function vOps(){
+ return'<div class="card"><div class="h" style="margin:0 0 8px"><b>التشغيل والصيانة</b><span>أدوات المالك</span></div>'
+ +'<div class="rowA"><button class="btn sm ghost" data-ops="opsdiag">تشخيص</button>'
+ +'<button class="btn sm ghost" data-ops="opsbackup">نسخة احتياطية</button>'
+ +'<button class="btn sm ghost" data-ops="opstrigger">تفعيل المؤقتات</button></div>'
+ +'<div class="hint" style="margin-top:10px">النسخ الليلية بتتاخد 2:30 الفجر لكل العيادات، ومحفوظة آخر 7 نسخ.</div>'
+ +'<div id="opsOut" style="margin-top:10px"></div></div>'
+ +'<div class="card"><div class="h" style="margin:0 0 6px"><b>إعدادات الإدارة</b></div>'
+ +'<div class="fld"><label>رقم سري جديد للإدارة</label><div class="rowA">'
+ +'<input id="newAdminPin" placeholder="••••••" style="flex:1"><button class="btn sm" id="chPin">تغيير</button></div></div></div>'
+ +'<div class="card"><div class="muted">كل الإجراءات هنا بتتنفّذ على النظام الحقيقي. في وضع المعاينة (demo=1) الأزرار مقفولة.</div></div>'}
+
+/* ---------- init ---------- */
+(function(){
+ var s='';
+ try{s=sessionStorage.getItem('lkAdminPin')||''}catch(e){}
+ if(!s)return;
+ PIN=s;
+ api({act:'list',pin:PIN,all:false},function(r){
+  if(r.ok){
+   CLINICS=r.clinics||[];
+   $('gate').classList.add('hide');
+   $('app').classList.remove('hide');
+   render();
+  }else{
+   PIN='';
+   try{sessionStorage.removeItem('lkAdminPin')}catch(e){}
+  }
+ });
+})();
+</script>
+</body></html>
