@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LENKX CLINIC · نسخة A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#04060a; --ink2:#08111a; --cy:#22d3ee; --cy2:#0ea5c6; --cy3:#67e8f9;
+ --tx:#eaf6fa; --mu:#93a9b5; --line:rgba(34,211,238,.22); --glass:rgba(10,22,32,.72);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--tx);font-family:'Readex Pro',system-ui,Tahoma,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;color:var(--cy3);font-size:.95rem;letter-spacing:.02em}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cy)}
+.sub{color:var(--mu);font-size:1.06rem;margin-top:.9rem;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.55rem;border-radius:999px;font-weight:600;font-size:1rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--cy3),var(--cy2));color:#02222b;border:0}
+.btn.pri:hover{transform:translateY(-2px)}
+.btn.gho{background:rgba(34,211,238,.06);color:var(--tx)}
+.btn.gho:hover{background:rgba(34,211,238,.14)}
+/* nav */
+nav{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+ padding:.75rem max(4vw,16px);background:linear-gradient(#04060a 70%,rgba(4,6,10,0))}
+.lockup{display:flex;flex-direction:column;align-items:center;line-height:1}
+.lockup img{height:34px;display:block}
+.lockup small{font-family:'Cinzel',serif;letter-spacing:.44em;font-size:.58rem;color:#fff;border-top:1px solid rgba(255,255,255,.75);margin-top:2px;padding-top:2px;padding-left:.44em}
+nav .btn{padding:.5rem 1.05rem;font-size:.9rem}
+/* hero */
+.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:center;padding:6.5rem 0 3rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(58% 48% at 78% 32%,rgba(34,211,238,.16),transparent 70%),
+ radial-gradient(40% 40% at 12% 78%,rgba(34,211,238,.07),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:2.2rem;align-items:center}
+.brandline{display:block;margin-bottom:.85rem;color:var(--cy3);font-size:.92rem}
+.brandline b{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;color:#fff}
+h1{font-size:clamp(2.1rem,4.9vw,3.9rem);font-weight:700}
+h1 span{display:block;color:var(--cy3)}
+.lead{margin:1.3rem 0 1.9rem;color:#c3d5dd;font-size:clamp(1rem,1.5vw,1.18rem);max-width:38ch}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.trust{display:flex;gap:1.3rem;flex-wrap:wrap;margin-top:2.1rem;color:var(--mu);font-size:.92rem}
+.trust i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cy);margin-inline-end:.5rem;vertical-align:2px}
+/* 3D stage */
+.stage{position:relative;height:min(620px,74vw);display:grid;place-items:center;perspective:1500px}
+.floor{position:absolute;left:50%;top:84%;width:760px;height:760px;margin-left:-380px;opacity:.75;
+ transform:rotateX(76deg) translateZ(-120px);
+ background:repeating-linear-gradient(0deg,transparent 0 59px,rgba(34,211,238,.22) 59px 60px),
+            repeating-linear-gradient(90deg,transparent 0 59px,rgba(34,211,238,.22) 59px 60px);
+ -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 78%);mask:radial-gradient(closest-side,#000 30%,transparent 78%)}
+.rigwrap{position:relative;width:258px;height:532px;margin:0 auto}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(5deg)}
+.phone{position:absolute;inset:0;border-radius:38px;background:linear-gradient(160deg,#12222e,#050b11 60%);
+ border:1px solid rgba(34,211,238,.55);box-shadow:0 50px 90px -30px #000,0 0 60px -20px rgba(34,211,238,.6);overflow:hidden}
+.phone::after{content:"";position:absolute;inset:0;border-radius:38px;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 38%);pointer-events:none}
+.screen{padding:14px 12px;font-size:.62rem;height:100%;display:flex;flex-direction:column;gap:8px}
+.scr-top{display:flex;align-items:center;justify-content:space-between;color:#dff6fb;font-size:.66rem}
+.scr-top b{font-weight:600}
+.scr-title{color:#fff;font-weight:600;font-size:.78rem;margin-top:4px}
+.doc{display:flex;gap:8px;align-items:center;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);border-radius:12px;padding:8px}
+.doc .av{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--cy3),var(--cy2));flex:0 0 auto}
+.doc b{display:block;font-size:.66rem;color:#fff;font-weight:600}
+.doc span{display:block;color:#9fb6c2;font-size:.56rem}
+.days{display:flex;gap:5px;margin-top:2px}
+.days i{flex:1;text-align:center;font-style:normal;font-size:.54rem;padding:5px 0;border-radius:8px;background:rgba(255,255,255,.05);color:#b9ccd4}
+.days i.on{background:var(--cy);color:#04212a;font-weight:600}
+.chat{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.svc{display:flex;gap:4px}
+.svc i{flex:1;text-align:center;font-style:normal;font-size:.52rem;padding:5px 0;border-radius:7px;border:1px solid rgba(34,211,238,.3);color:#cfe6ee}
+.chat .b{align-self:flex-start;background:rgba(255,255,255,.07);border-radius:10px 10px 10px 3px;padding:6px 8px;color:#dfeef4;font-size:.56rem;max-width:92%}
+.chat .r{align-self:flex-end;background:linear-gradient(135deg,rgba(103,232,249,.9),rgba(14,165,198,.9));color:#04212a;border-radius:10px 10px 3px 10px;padding:6px 8px;font-size:.56rem;max-width:92%}
+.go{margin-top:auto;background:linear-gradient(135deg,var(--cy3),var(--cy2));color:#04212a;font-weight:700;text-align:center;border-radius:12px;padding:9px 0;font-size:.7rem}
+.turn{background:rgba(255,255,255,.05);border:1px dashed rgba(34,211,238,.45);border-radius:12px;padding:7px;text-align:center}
+.turn b{display:block;font-size:1.1rem;color:var(--cy3)}
+.turn span{font-size:.54rem;color:#a9bcc6}
+/* floating 3d cards */
+.fc{position:absolute;background:rgba(8,18,26,.92);border:1px solid rgba(34,211,238,.4);border-radius:14px;padding:9px 11px;font-size:.68rem;white-space:nowrap;
+ box-shadow:0 24px 50px -20px #000}
+.fc b{color:#fff;display:block;font-weight:600;font-size:.72rem}
+.fc span{color:var(--cy3);font-size:.62rem}
+.fc.q{top:4%;left:calc(100% + 2px);transform:translateZ(80px)}
+.fc.n{top:31%;right:calc(100% + 2px);transform:translateZ(110px)}
+.fc.r{top:58%;left:calc(100% + 8px);transform:translateZ(60px)}
+/* sections */
+section{position:relative;padding:5.5rem 0}
+.band{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 50%,var(--ink) 100%)}
+.band::before,.band::after{content:"";position:absolute;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.35),transparent)}
+.band::before{top:0}.band::after{bottom:0}
+.head{max-width:640px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.4rem}
+.card h3{font-size:1.12rem;margin-bottom:.6rem;font-weight:600}
+.card p{color:var(--mu);font-size:.95rem}
+.card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid var(--line);margin-bottom:1rem;color:var(--cy3);font-size:1.05rem}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(34,211,238,.12);border:1px solid var(--line);color:var(--cy3);font-weight:600;margin-bottom:.9rem;font-size:.95rem}
+/* video */
+.vframe{position:relative;max-width:880px;margin:2.6rem auto 0;aspect-ratio:16/9;border-radius:22px;border:1px solid rgba(34,211,238,.5);
+ background:radial-gradient(ellipse at 30% 20%,rgba(34,211,238,.22),transparent 60%),linear-gradient(145deg,#0b1a26,#04060a);
+ display:grid;place-items:center;box-shadow:0 40px 90px -30px #000}
+.vframe::before{content:"";position:absolute;inset:0;border-radius:22px;background:
+ repeating-linear-gradient(0deg,transparent 0 39px,rgba(34,211,238,.07) 39px 40px),
+ repeating-linear-gradient(90deg,transparent 0 39px,rgba(34,211,238,.07) 39px 40px)}
+.vplay{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cy3),var(--cy2));color:#04212a;font-size:1.5rem}
+/* dashboard mock */
+.dash{margin-top:2.6rem;border:1px solid rgba(34,211,238,.35);border-radius:20px;background:linear-gradient(180deg,#0a1620,#060c12);padding:1.2rem;box-shadow:0 40px 80px -40px #000}
+.dash-top{display:flex;justify-content:space-between;align-items:center;color:#cfe6ee;font-size:.9rem;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.dash-top b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:.85rem .8rem;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--cy3);font-weight:700}
+.stat span{font-size:.75rem;color:var(--mu)}
+.rows{display:grid;gap:.45rem}
+.row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border-radius:10px;padding:.6rem .8rem;font-size:.85rem;color:#d5e5ec}
+.tag{font-size:.72rem;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--cy3)}
+.tag.w{color:#f2c46b;border-color:rgba(242,196,107,.35)}
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.ben .card{padding:1.3rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;counter-reset:s}
+.step{position:relative;padding:1.6rem 1.4rem;border:1px solid var(--line);border-radius:18px;background:rgba(34,211,238,.04)}
+.step h3{font-size:1.05rem;margin-bottom:.5rem}
+.step p{color:var(--mu);font-size:.93rem}
+/* ask-price (no figures) */
+.ask{margin-top:2.6rem;border:1px solid rgba(34,211,238,.4);border-radius:22px;padding:2rem;
+ background:radial-gradient(70% 120% at 85% 0%,rgba(34,211,238,.14),transparent 60%),rgba(10,22,32,.8);
+ display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center}
+.ask h3{font-size:1.35rem;margin-bottom:.6rem}
+.ask p{color:var(--mu);font-size:.98rem}
+.ask .btns{display:flex;flex-direction:column;gap:.6rem;justify-self:start;min-width:220px}
+.ask .btns .btn{justify-content:center}
+/* demo */
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.demo{border:1px solid var(--line);border-radius:18px;padding:1.4rem;background:var(--glass)}
+.demo b{display:block;margin-bottom:.4rem;font-weight:600}
+.demo span{color:var(--mu);font-size:.9rem}
+/* faq */
+.faq{margin-top:2.2rem;display:grid;gap:.7rem}
+details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:1rem 1.2rem}
+summary{cursor:pointer;font-weight:600;font-size:1rem}
+details p{color:var(--mu);margin-top:.7rem;font-size:.94rem}
+/* final */
+.final{text-align:center;padding:6rem 0}
+.final h2{font-size:clamp(1.8rem,4vw,3rem)}
+.final .sub{margin-inline:auto}
+.final .cta{justify-content:center;margin-top:2rem}
+/* footer */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:3rem 0 2.4rem;text-align:center;color:var(--mu);font-size:.88rem}
+footer .lockup{margin:0 auto 1rem}
+footer .fbrand{display:flex;gap:.4rem;justify-content:center;align-items:center;margin-bottom:1rem;color:var(--cy3)}
+footer .fbrand b{font-family:'Cinzel',serif;letter-spacing:.14em;color:#fff}
+footer .links{display:flex;gap:1.4rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+footer .links a:hover{color:var(--cy3)}
+.ref{display:flex;gap:.5rem;justify-content:center;margin-top:1.6rem;flex-wrap:wrap}
+.ref input{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:.55rem .9rem;font-family:inherit;font-size:.85rem;width:220px}
+.wa{position:fixed;inset-inline-end:18px;bottom:18px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#062a12;font-size:1.4rem;z-index:60;box-shadow:0 12px 30px -10px rgba(0,0,0,.8)}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;gap:1rem}
+ .stage{height:min(500px,120vw);order:2}
+ .rigwrap{width:212px;height:436px}
+ .fc{display:none}
+ .trust{flex-direction:column;align-items:flex-start;gap:.5rem}
+ .grid3,.ben,.steps,.demos,.stats{grid-template-columns:1fr}
+ .ask{grid-template-columns:1fr}
+ h1{font-size:clamp(1.9rem,8vw,2.6rem)}
+ .fc.q{right:-2%}.fc.n{left:-6%}.fc.r{right:-8%}
+ section{padding:3.6rem 0}
+}
+
+/* ===== glass green (same tone as the live clinic page's green glass theme) ===== */
+:root{--gg:#34d399;--gg2:#1f9e73;--ggink:#a7f3d0;--ggfill:rgba(10,42,30,.62);--ggline:rgba(52,211,153,.42);--ggtop:rgba(167,243,208,.20)}
+
+.card{background:linear-gradient(180deg,rgba(52,211,153,.07),transparent 46%),var(--ggfill);border-color:var(--ggline);box-shadow:inset 0 1px 0 var(--ggtop),0 22px 45px -38px #000}
+.card .ic{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.36);color:var(--ggink)}
+.num{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:var(--ggink)}
+.step{background:linear-gradient(180deg,rgba(52,211,153,.07),transparent 50%),var(--ggfill);border-color:var(--ggline);box-shadow:inset 0 1px 0 var(--ggtop)}
+.dash{background:linear-gradient(180deg,rgba(52,211,153,.07),transparent 42%),rgba(9,34,25,.75);border-color:var(--ggline);box-shadow:inset 0 1px 0 var(--ggtop),0 40px 80px -40px #000}
+.stat{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.22)}
+.stat b{color:var(--ggink)}
+.row{background:rgba(52,211,153,.05)}
+.ask{background:radial-gradient(70% 120% at 85% 0%,rgba(52,211,153,.18),transparent 62%),var(--ggfill);border-color:var(--ggline);box-shadow:inset 0 1px 0 var(--ggtop)}
+.demo{background:linear-gradient(180deg,rgba(52,211,153,.07),transparent 50%),var(--ggfill);border-color:var(--ggline);box-shadow:inset 0 1px 0 var(--ggtop)}
+details{background:rgba(10,42,30,.5);border-color:rgba(52,211,153,.34)}
+.fc{background:rgba(9,34,25,.95);border-color:rgba(52,211,153,.45)}
+
+/* ===== feature blocks (live vs activation) ===== */
+.badge{display:inline-block;font-size:.7rem;padding:.12rem .5rem;border-radius:999px;border:1px solid;margin-inline-start:.5rem;vertical-align:3px;font-weight:500}
+.badge.new{color:#a7f3d0;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.1)}
+.badge.soon{color:#f2c46b;border-color:rgba(242,196,107,.5);background:rgba(242,196,107,.08)}
+.spot{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;margin-top:2.2rem}
+.bullets{list-style:none;display:grid;gap:.6rem;margin:0}
+.bullets li{color:#c6d8e0;font-size:.95rem;padding-inline-start:1.15rem;position:relative}
+.bullets li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#34d399}
+.brw{border:1px solid rgba(52,211,153,.42);border-radius:18px;padding:1.1rem;background:linear-gradient(180deg,rgba(52,211,153,.08),transparent 55%),rgba(10,42,30,.62);box-shadow:inset 0 1px 0 rgba(167,243,208,.2)}
+.brw h4{font-size:.92rem;margin:0 0 .8rem;color:#fff;font-weight:600}
+.br{display:flex;align-items:center;gap:.7rem;border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:.65rem .8rem;margin-bottom:.5rem;background:rgba(52,211,153,.05)}
+.br:last-child{margin-bottom:0}
+.br.on{border-color:rgba(34,211,238,.7);background:rgba(34,211,238,.09)}
+.br i{width:9px;height:9px;border-radius:50%;background:#34d399;flex:0 0 auto}
+.br b{display:block;font-size:.84rem;color:#fff;font-weight:600;white-space:nowrap}
+.br span{font-size:.7rem;color:#93a9b5}
+.br .pin{margin-inline-start:auto;font-size:.64rem;color:#67e8f9;white-space:nowrap;flex:0 0 auto}
+.brw .err{color:#f2a3a3;font-size:.74rem;margin-top:.6rem}
+.feat4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.feat2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+@media(max-width:900px){.spot,.feat4,.feat2{grid-template-columns:1fr}}
+
+.band::before,.band::after{display:none}
+section[class*="sec"]{background:linear-gradient(180deg,var(--st),transparent 46%),var(--sb);border-top:1px solid var(--se)}
+section[class*="sec"] .sub,section[class*="sec"] .card p,section[class*="sec"] .step p,
+section[class*="sec"] .demo span,section[class*="sec"] details p,section[class*="sec"] .bullets li,
+section[class*="sec"] .trust{color:var(--sm)}
+.kicker{color:var(--sk)}
+.kicker::before{background:var(--sk)}
+.card,.step,.demo,details,.dash,.ask,.vframe,.fc,.brw{
+ background:linear-gradient(180deg,var(--st2),transparent 60%),var(--sg);
+ border-color:var(--se);box-shadow:inset 0 1px 0 var(--sh),0 24px 50px -40px #000}
+.card .ic,.num{background:var(--sg2);border-color:var(--se);color:var(--sk)}
+.bullets li::before{background:var(--sk)}
+.tag{color:var(--sk);border-color:var(--se)}
+.tag.w{color:#f2c46b;border-color:rgba(242,196,107,.35)}
+.stat{background:var(--sg2);border-color:var(--se)}
+.stat b{color:var(--sk)}
+.row{background:var(--sg2)}
+.dash-top{color:var(--sm)}
+.br{background:var(--sg2);border-color:var(--se)}
+.br i{background:var(--sk)}
+.br .pin{color:var(--sk)}
+.br.on{border-color:var(--press);background:var(--sg2)}
+.badge.new{color:var(--sk);border-color:var(--se);background:var(--sg2)}
+.fc span{color:var(--sk)}
+.fc b,.card h3,.step h3,.demo b,.fcard b,.col h3,summary{color:#fff}
+.btn.pri{background:linear-gradient(135deg,#67e8f9,#0ea5c6);color:#02222b}
+.btn.gho{background:rgba(255,255,255,.035);border-color:var(--se)}
+.hero{background:linear-gradient(180deg,var(--hb),transparent 72%)}
+.hero::before{background:radial-gradient(58% 48% at 78% 32%,var(--hglow),transparent 70%),radial-gradient(40% 40% at 12% 78%,var(--hglow2),transparent 70%)}
+.floor{background:repeating-linear-gradient(0deg,transparent 0 59px,var(--grid) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,var(--grid) 59px 60px)}
+footer{background:var(--fb);border-top:1px solid var(--fse)}
+.brandline{color:var(--hsk)}
+h1 span{color:var(--hsk)}
+:root{--hb:#050a10;--hglow:rgba(34,211,238,.14);--hglow2:rgba(34,211,238,.06);--grid:rgba(34,211,238,.16);--hsk:#7fd8e6;--fb:#04070b;--fse:rgba(34,211,238,.14)}
+.sec1{--sb:#061614;--st:rgba(45,212,191,.060);--st2:rgba(45,212,191,0.036);--sg:rgba(9,34,32,.60);--sg2:rgba(45,212,191,.075);--se:rgba(45,212,191,.22);--sh:rgba(200,240,232,.13);--sk:#8ed9c8;--sm:#94a8a5}
+section.sec2{--sb:#07131a;--st:rgba(56,189,248,.055);--st2:rgba(56,189,248,0.033);--sg:rgba(8,27,36,.62);--sg2:rgba(56,189,248,.070);--se:rgba(56,189,248,.20);--sh:rgba(200,232,245,.12);--sk:#93c6dd;--sm:#96a7b0}
+.sec3{--sb:#0a0f18;--st:rgba(99,132,255,.050);--st2:rgba(99,132,255,0.030);--sg:rgba(12,19,32,.64);--sg2:rgba(99,132,255,.065);--se:rgba(99,132,255,.18);--sh:rgba(210,218,245,.11);--sk:#a6b6e0;--sm:#9ba4b6}
+.sec4{--sb:#120d1a;--st:rgba(167,139,250,.055);--st2:rgba(167,139,250,0.033);--sg:rgba(20,15,30,.64);--sg2:rgba(167,139,250,.070);--se:rgba(167,139,250,.20);--sh:rgba(225,215,245,.11);--sk:#bcb0e0;--sm:#a49fb2}
+section.sec5{--sb:#06161a;--st:rgba(34,211,238,.055);--st2:rgba(34,211,238,0.033);--sg:rgba(8,28,34,.62);--sg2:rgba(34,211,238,.070);--se:rgba(34,211,238,.20);--sh:rgba(200,240,248,.12);--sk:#8fcedb;--sm:#96a8b0}
+.sec6{--sb:#0d0f20;--st:rgba(129,140,248,.055);--st2:rgba(129,140,248,0.033);--sg:rgba(16,18,40,.64);--sg2:rgba(129,140,248,.070);--se:rgba(129,140,248,.20);--sh:rgba(212,216,245,.11);--sk:#b0b8e6;--sm:#a0a4ba}
+.sec7{--sb:#061613;--st:rgba(16,185,129,.055);--st2:rgba(16,185,129,0.033);--sg:rgba(8,30,27,.62);--sg2:rgba(16,185,129,.070);--se:rgba(16,185,129,.20);--sh:rgba(200,240,225,.12);--sk:#8fd6bc;--sm:#96a9a3}
+section.sec8{--sb:#080f1a;--st:rgba(59,130,246,.050);--st2:rgba(59,130,246,0.030);--sg:rgba(10,20,32,.64);--sg2:rgba(59,130,246,.065);--se:rgba(59,130,246,.18);--sh:rgba(205,222,245,.11);--sk:#9dbae0;--sm:#99a4b2}
+.sec9{--sb:#06141a;--st:rgba(45,212,191,.050);--st2:rgba(45,212,191,0.030);--sg:rgba(8,26,34,.62);--sg2:rgba(45,212,191,.065);--se:rgba(45,212,191,.18);--sh:rgba(200,238,235,.12);--sk:#8fcabe;--sm:#95a6aa}
+.sec10{--sb:#090c11;--st:rgba(148,163,184,.045);--st2:rgba(148,163,184,0.027);--sg:rgba(12,17,24,.66);--sg2:rgba(148,163,184,.060);--se:rgba(148,163,184,.16);--sh:rgba(215,225,235,.10);--sk:#a6b5c0;--sm:#94a0aa}
+.sec11{--sb:#041215;--st:rgba(34,211,238,.070);--st2:rgba(34,211,238,0.042);--sg:rgba(6,24,29,.64);--sg2:rgba(34,211,238,.085);--se:rgba(34,211,238,.24);--sh:rgba(200,242,250,.13);--sk:#7fd8e6;--sm:#92a6af}
+</style>
+<style>
+/* ===== editorial colour system: each section is its own colour world ===== */
+:root{--hb:#04100c;--hglow:rgba(52,211,153,.15);--hglow2:rgba(52,211,153,.05);
+ --grid:rgba(52,211,153,.10);--hsk:#7fe3c0;--fb:#04090a;--fse:rgba(255,255,255,.09);--ink:#101a15;--ink2:#5f6f68}
+section[class*="sec"]{background:var(--sb);border-top:1px solid var(--se)}
+section[class*="sec"] h2 em{font-style:normal;color:var(--sk)}
+.lt h2 em,.lt h1 em{color:var(--sk)}
+/* dark rooms */
+.sec1{--sb:#f3eee4;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(16,26,21,.05);--se:rgba(16,26,21,.14);--sh:#fff;--sk:#0d6b52;--sm:#5f6f68}
+.sec2{--sb:#1b0f13;--st:transparent;--st2:transparent;--sg:rgba(255,255,255,.035);--sg2:rgba(215,163,171,.10);--se:rgba(215,163,171,.24);--sh:rgba(255,255,255,.10);--sk:#d7a3ab;--sm:#bda9ad}
+.sec3{--sb:#efe2cf;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(43,33,24,.05);--se:rgba(43,33,24,.14);--sh:#fff;--sk:#9a5b25;--sm:#6e5f4d}
+.sec4{--sb:#07211a;--st:transparent;--st2:transparent;--sg:rgba(10,42,30,.62);--sg2:rgba(52,211,153,.10);--se:rgba(52,211,153,.42);--sh:rgba(167,243,208,.20);--sk:#34d399;--sm:#93a8a0}
+.sec5{--sb:#ece9e2;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(30,30,26,.05);--se:rgba(30,30,26,.14);--sh:#fff;--sk:#6b4a86;--sm:#61605a}
+.sec6{--sb:#0d1126;--st:transparent;--st2:transparent;--sg:rgba(255,255,255,.035);--sg2:rgba(169,180,240,.10);--se:rgba(169,180,240,.22);--sh:rgba(255,255,255,.10);--sk:#a9b4f0;--sm:#9ba3bf}
+.sec7{--sb:#16130c;--st:transparent;--st2:transparent;--sg:rgba(255,255,255,.035);--sg2:rgba(216,174,103,.10);--se:rgba(216,174,103,.24);--sh:rgba(255,255,255,.09);--sk:#d8ae67;--sm:#a99c83}
+.sec8{--sb:#efe2cf;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(43,33,24,.05);--se:rgba(43,33,24,.14);--sh:#fff;--sk:#7a3b2e;--sm:#6e5f4d}
+.sec9{--sb:#0a0e10;--st:transparent;--st2:transparent;--sg:rgba(255,255,255,.035);--sg2:rgba(159,179,189,.10);--se:rgba(159,179,189,.22);--sh:rgba(255,255,255,.09);--sk:#9fb3bd;--sm:#94a2a8}
+.sec10{--sb:#f3eee4;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(16,26,21,.05);--se:rgba(16,26,21,.14);--sh:#fff;--sk:#0d6b52;--sm:#5f6f68}
+.sec11{--sb:#04120e;--st:transparent;--st2:transparent;--sg:rgba(10,42,30,.62);--sg2:rgba(52,211,153,.10);--se:rgba(52,211,153,.42);--sh:rgba(167,243,208,.20);--sk:#34d399;--sm:#93a8a0}
+
+/* ---- paper sections: ink on paper, white cards, defined edges ---- */
+.lt{color:var(--ink)}
+.lt h2,.lt h3,.lt h4,.lt b,.lt strong,.lt summary,.lt .card h3,.lt .step h3,.lt .demo b,
+.lt .col h3,.lt .fc b,.lt .fcard b,.lt .brw h4,.lt .br b,.lt .stat b,.lt .dash-top b,
+.lt .ask h3,.lt .vplay,.lt .num{color:var(--ink)}
+.lt .sub,.lt p,.lt li,.lt span,.lt .card p,.lt .step p,.lt .demo span,.lt details p,
+.lt .bullets li,.lt .trust,.lt .row,.lt .dash-top,.lt .stat span,.lt .br span{color:var(--ink2)}
+.lt .kicker{color:var(--sk)}
+.lt .kicker::before{background:var(--sk)}
+.lt .card,.lt .step,.lt .demo,.lt details,.lt .ask,.lt .dash,.lt .brw,.lt .stat,.lt .row{
+ background:#fff;border-color:rgba(16,26,21,.13);
+ box-shadow:0 1px 0 #fff inset,0 18px 40px -34px rgba(16,26,21,.55)}
+.lt .card .ic,.lt .num,.lt .br,.lt .stat{background:rgba(16,26,21,.045);border-color:rgba(16,26,21,.13)}
+.lt .card .ic,.lt .num,.lt .tag,.lt .fc span,.lt .br .pin,.lt .stat b{color:var(--sk)}
+.lt .row{background:rgba(16,26,21,.035);border:0;box-shadow:none}
+.lt .tag{border-color:rgba(16,26,21,.18);background:#fff}
+.lt .tag.w{color:#8a5a12;border-color:rgba(138,90,18,.30)}
+.lt .badge.new{color:#0d6b52;border-color:rgba(13,107,82,.35);background:rgba(13,107,82,.08)}
+.lt .bullets li::before{background:var(--sk)}
+.lt .br i{background:var(--sk)}
+.lt .br.on{border-color:var(--sk);background:rgba(16,26,21,.04)}
+.lt .brw .err{color:#8d2f2f}
+.lt .btn.gho{background:#fff;border-color:rgba(16,26,21,.22);color:var(--ink)}
+.lt .vframe{background:linear-gradient(160deg,#12251e,#07110d);border-color:rgba(16,26,21,.35)}
+.lt .ask{background:#fff}
+</style>
+<style>
+/* video frame follows its room, action colour stays brand turquoise */
+section[class*="sec"] .vframe{background:linear-gradient(150deg,rgba(255,255,255,.05),transparent 62%),var(--sb);
+ border-color:var(--se);box-shadow:inset 0 1px 0 var(--sh),0 40px 90px -40px #000}
+section[class*="sec"] .vframe::before{background:repeating-linear-gradient(0deg,transparent 0 39px,var(--se) 39px 40px),
+ repeating-linear-gradient(90deg,transparent 0 39px,var(--se) 39px 40px);opacity:.45}
+.lt .badge.new{color:var(--sk);border-color:currentColor;background:#fff}
+</style>
+<style>
+/* the two brand rooms get a soft top wash so the block reads as a lit room, text stays plain */
+.sec4{background:radial-gradient(120% 55% at 50% -8%,rgba(52,211,153,.11),transparent 72%),var(--sb)}
+.sec11{background:radial-gradient(120% 60% at 50% -6%,rgba(52,211,153,.12),transparent 72%),var(--sb)}
+
+/* light rooms: product light theme tokens */
+.lt{--sb:#eef7fa;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(12,140,160,.07);
+ --se:rgba(12,140,160,.20);--sh:#fff;--sm:#4a6b7a;--sk:#0b93a3;background:var(--sb)}
+.sec4.lt{--sb:#ffffff;--sk:#d6304a;--sg2:rgba(214,48,74,.09)}
+.sec7.lt{--sb:#eef7fa;--sk:#2b6fd6;--sg2:rgba(43,111,214,.08)}
+.sec9.lt{--sb:#ffffff;--sk:#a86200;--sg2:rgba(168,98,0,.09)}
+.sec11.lt{--sb:#eef7fa;--sk:#0b93a3}
+.sec13.lt{--sb:#ffffff;--sk:#0b93a3}
+.sec14.lt{--sb:#eef7fa;--sk:#2b6fd6}
+
+/* photo panels sit at the bottom centre so faces stay clear */
+.photo .wrap{min-height:600px;padding:2rem 0 2.6rem;align-items:flex-end;justify-content:center}
+.photo .bgimg{object-position:center 38%}
+.photo .glass{max-width:680px}
+.photo .glass.narrow{max-width:520px}
+@media(max-width:900px){.photo .wrap{min-height:460px;padding:1.4rem 0 1.6rem}}
+</style>
+</head>
+<style>
+/* ===== product-token colour system: light rooms = our light theme, dark rooms = our dark theme ===== */
+:root{--hb:#070e18;--hglow:rgba(37,224,210,.17);--hglow2:rgba(37,224,210,.05);--grid:rgba(37,224,210,.10);
+ --hsk:#25e0d2;--fb:#050b12;--fse:rgba(37,224,210,.16);--ink:#0b2230;--ink2:#4a6b7a}
+section[class*="sec"]{background:var(--sb);border-top:1px solid var(--se)}
+section[class*="sec"] h2 em{font-style:normal;color:var(--sk)}
+/* dark rooms */
+.sec2,.sec5,.sec8,.sec12,.sec15{--sb:#070e18;--st:transparent;--st2:transparent;--sg:rgba(255,255,255,.05);
+ --sg2:rgba(37,224,210,.10);--se:rgba(120,220,215,.20);--sh:rgba(255,255,255,.09);--sk:#25e0d2;--sm:#b9c9dc}
+.sec2,.sec8{--sb:#0a1322}
+.sec2{--sk:#6aa8ff;--sg2:rgba(106,168,255,.12);--se:rgba(106,168,255,.26)}
+.sec5{--sk:#34d399;--sg2:rgba(52,211,153,.12);--se:rgba(52,211,153,.30)}
+.sec8{--sk:#25e0d2}
+section.sec12{--sk:#6aa8ff;--sg2:rgba(106,168,255,.12);--se:rgba(106,168,255,.26)}
+/* light rooms */
+.lt{color:var(--ink)}
+.lt h2,.lt h3,.lt h4,.lt b,.lt strong,.lt summary,.lt .card h3,.lt .step h3,.lt .demo b,
+.lt .fc b,.lt .brw h4,.lt .br b,.lt .stat b,.lt .dash-top b,.lt .ask h3,.lt .num,.lt .lesson b,.lt .tile b,.lt .msg b{color:var(--ink)}
+.lt .sub,.lt p,.lt li,.lt span,.lt .card p,.lt .step p,.lt .demo span,.lt details p,.lt .bullets li,
+.lt .trust,.lt .row,.lt .dash-top,.lt .stat span,.lt .br span,.lt .lesson span,.lt .tile span,.lt .msg span{color:var(--ink2)}
+.lt .kicker{color:var(--sk)}.lt .kicker::before{background:var(--sk)}
+.lt .card,.lt .step,.lt .demo,.lt details,.lt .ask,.lt .dash,.lt .brw,.lt .stat,.lt .lesson,.lt .msg,.lt .trybar{
+ background:#fff;border-color:rgba(12,140,160,.20);box-shadow:0 1px 0 #fff inset,0 16px 34px -30px rgba(11,34,48,.45)}
+.lt .card .ic,.lt .num,.lt .br,.lt .stat,.lt .lesson .n,.lt .prow .ic,.lt .msg .ic{background:rgba(12,140,160,.07);border-color:rgba(12,140,160,.20)}
+.lt .card .ic,.lt .num,.lt .tag,.lt .fc span,.lt .br .pin,.lt .stat b,.lt .lesson .n,.lt .lesson .dur,.lt .tile .k,.lt .prow .ic{color:var(--sk)}
+.lt .row{background:rgba(12,140,160,.06);border:0;box-shadow:none}
+.lt .tag{border-color:rgba(12,140,160,.28);background:#fff}
+.lt .tag.w{color:#a86200;border-color:rgba(168,98,0,.35)}
+.lt .badge.new{color:var(--sk);border-color:currentColor;background:#fff}
+.lt .bullets li::before{background:var(--sk)}
+.lt .br i{background:var(--sk)}
+.lt .br.on{border-color:var(--sk);background:rgba(12,140,160,.07)}
+.lt .brw .err{color:#d6304a}
+.lt .btn.gho{background:#fff;border-color:rgba(12,140,160,.35);color:var(--ink)}
+.lt .prow{border-top-color:rgba(12,140,160,.20)}
+.lt .tile{border-top-color:rgba(12,140,160,.22)}
+.btn.pri{background:linear-gradient(135deg,#67e8f9,#0ea5c6);color:#04222b;border:0}
+
+/* ===== block types: every block gets its own layout, not only its own colour ===== */
+/* A · media slot */
+.vslot{position:relative;max-width:960px;margin:2.6rem auto 0;border-radius:22px;overflow:hidden;
+ border:1px solid rgba(106,168,255,.45);background:radial-gradient(70% 90% at 50% 0%,rgba(37,224,210,.14),transparent 62%),#08101c;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 40px 90px -40px #000}
+.vslot .art{position:relative;aspect-ratio:16/9;display:grid;place-items:center;
+ background:repeating-linear-gradient(0deg,transparent 0 59px,rgba(37,224,210,.06) 59px 60px),
+ repeating-linear-gradient(90deg,transparent 0 59px,rgba(37,224,210,.06) 59px 60px)}
+.vslot .vplay{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(135deg,#67e8f9,#0ea5c6);color:#04212a;font-size:1.6rem;box-shadow:0 20px 45px -18px rgba(34,211,238,.75)}
+.vslot .vdur{position:absolute;inset-inline-end:16px;bottom:16px;font-size:.78rem;color:#eaf4f8;
+ background:rgba(4,10,18,.75);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.18rem .5rem}
+.vslot .cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1.1rem;
+ border-top:1px solid rgba(255,255,255,.10);font-size:.85rem;color:#b9c9dc}
+/* B · full-bleed photo with a glass panel */
+.photo{position:relative;padding:0;overflow:hidden;border-top:1px solid rgba(255,255,255,.10)}
+.photo .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo .wrap{position:relative;z-index:2;padding:5.5rem 0;display:flex}
+.photo.left .wrap{justify-content:flex-start}
+.photo.right .wrap{justify-content:flex-end}
+.photo.center .wrap{justify-content:center}
+.photo .glass{max-width:640px;background:rgba(6,14,24,.82);border:1px solid rgba(255,255,255,.22);
+ border-radius:20px;padding:2.1rem 2.2rem;box-shadow:0 30px 70px -40px #000}
+.photo .glass.narrow{max-width:520px;padding:1.6rem 1.8rem}
+.photo .glass h2,.photo .glass h3{color:#fff}
+.photo .glass .sub,.photo .glass p,.photo .glass li{color:#dbe7f2}
+.photo .glass .kicker{color:#25e0d2}.photo .glass .kicker::before{background:#25e0d2}
+.photo .glass em{font-style:normal;color:#25e0d2}
+.photo .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.3rem}
+.photo .tags span{font-size:.78rem;color:#eaf4f8;border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:.22rem .7rem}
+.glist{list-style:none;margin:1.3rem 0 0;display:grid;gap:.5rem}
+.glist li{display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;color:#dbe7f2}
+.glist li::before{content:"";width:8px;height:8px;border-radius:50%;background:#25e0d2;margin-top:.55em;flex:0 0 auto}
+.glist b{color:#fff;font-weight:600}
+/* C · split: heading column + stacked hairline rows */
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start}
+.prows{display:grid}
+.prow{display:grid;grid-template-columns:44px 1fr;gap:1.1rem;padding:1.2rem 0;border-top:1px solid;align-items:start}
+.prow:first-child{border-top:0;padding-top:0}
+.prow .ic{width:40px;height:40px;border-radius:12px;border:1px solid;display:grid;place-items:center;font-size:1rem}
+.prow b{display:block;font-size:1.02rem;margin-bottom:.25rem;font-weight:600}
+.prow p{margin:0;font-size:.94rem}
+/* D · tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.4rem;margin-top:2.2rem}
+.tile{border-top:1px solid;padding-top:1.1rem}
+.tile .k{font-size:.78rem;font-weight:700;letter-spacing:.06em}
+.tile b{display:block;font-size:1.15rem;margin:.35rem 0 .4rem}
+.tile p{margin:0;font-size:.94rem}
+/* E · device showcase */
+.device{margin-top:2.2rem}
+.device .dhead{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:1.8rem}
+.device .dhead div{border-top:1px solid var(--se);padding-top:.8rem;font-size:.92rem;color:var(--sm)}
+.device .dhead b{display:block;color:#fff;font-size:.98rem;margin-bottom:.25rem}
+/* F · message mocks */
+.msgs{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.2rem;max-width:860px}
+.msg{border:1px solid;border-radius:16px;padding:1rem 1.1rem}
+.msg .top{display:flex;align-items:center;gap:.6rem;font-size:.8rem;margin-bottom:.7rem}
+.msg .ic{width:30px;height:30px;border-radius:9px;border:1px solid;display:grid;place-items:center;font-size:.85rem}
+.msg b{font-size:.95rem;display:block;margin-bottom:.3rem}
+.msg span{font-size:.88rem}
+/* G · lesson list */
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem;margin-top:2.2rem}
+.lesson{display:flex;align-items:center;gap:.8rem;border:1px solid;border-radius:14px;padding:.8rem 1rem}
+.lesson .n{width:32px;height:32px;border-radius:9px;border:1px solid;display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:0 0 auto}
+.lesson b{display:block;font-size:.94rem;font-weight:600}
+.lesson span{font-size:.76rem}
+.lesson .dur{margin-inline-start:auto;font-size:.78rem;font-weight:600;white-space:nowrap}
+/* H · timeline */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.6rem;position:relative}
+.tl{position:relative;padding:0 1.2rem;border-inline-start:1px solid var(--se)}
+.tl:first-child{border-inline-start:0;padding-inline-start:0}
+.tl .k{font-size:.8rem;color:var(--sk);font-weight:700;margin-bottom:.5rem}
+.tl h3{font-size:1.05rem;margin-bottom:.45rem}
+.tl p{margin:0;font-size:.92rem;color:var(--sm)}
+/* I · try bar */
+.trybar{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.2rem;border:1px solid;border-radius:18px;overflow:hidden}
+.trybar a{display:block;padding:1.3rem 1.2rem;border-inline-start:1px solid rgba(12,140,160,.20);text-decoration:none}
+.trybar a:first-child{border-inline-start:0}
+.trybar b{display:block;font-size:.98rem;margin-bottom:.3rem}
+.trybar span{font-size:.85rem;color:var(--ink2)}
+@media(max-width:900px){
+ .split{grid-template-columns:1fr;gap:1.4rem}
+ .tiles,.msgs,.lessons,.timeline,.trybar,.device .dhead{grid-template-columns:1fr}
+ .photo .wrap{padding:3.2rem 0}
+ .photo .glass{padding:1.4rem 1.3rem}
+ .tl{border-inline-start:0;border-top:1px solid var(--se);padding:1rem 0 0;margin-bottom:1rem}
+ .trybar a{border-inline-start:0;border-top:1px solid rgba(12,140,160,.20)}
+ .trybar a:first-child{border-top:0}
+ .vslot .vplay{width:64px;height:64px;font-size:1.1rem}
+}
+
+/* light rooms: product light theme tokens */
+.lt{--sb:#eef7fa;--st:transparent;--st2:transparent;--sg:#fff;--sg2:rgba(12,140,160,.07);
+ --se:rgba(12,140,160,.20);--sh:#fff;--sm:#4a6b7a;--sk:#0b93a3;background:var(--sb)}
+.sec4.lt{--sb:#ffffff;--sk:#d6304a;--sg2:rgba(214,48,74,.09)}
+.sec7.lt{--sb:#eef7fa;--sk:#2b6fd6;--sg2:rgba(43,111,214,.08)}
+.sec9.lt{--sb:#ffffff;--sk:#a86200;--sg2:rgba(168,98,0,.09)}
+.sec11.lt{--sb:#eef7fa;--sk:#0b93a3}
+.sec13.lt{--sb:#ffffff;--sk:#0b93a3}
+.sec14.lt{--sb:#eef7fa;--sk:#2b6fd6}
+
+/* photo panels sit at the bottom centre so faces stay clear */
+.photo .wrap{min-height:600px;padding:2rem 0 2.6rem;align-items:flex-end;justify-content:center}
+.photo .bgimg{object-position:center 38%}
+.photo .glass{max-width:680px}
+.photo .glass.narrow{max-width:520px}
+@media(max-width:900px){.photo .wrap{min-height:460px;padding:1.4rem 0 1.6rem}}
+
+/* the consultation photo: full-width glass bar at the bottom, faces clear above */
+.sec10 .wrap{justify-content:center;align-items:flex-end;min-height:780px;padding:2rem 0 2.2rem}
+.sec10 .bgimg{object-position:center 16%}
+.sec10 .glass{max-width:1180px;width:100%}
+.sec10 .glass h2{font-size:clamp(1.6rem,2.5vw,2.4rem)}
+.sec10 .glist{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2.2rem;margin-top:.9rem}
+.sec10 .glist li{font-size:.95rem}
+@media(max-width:900px){.sec10 .glist{grid-template-columns:1fr}.sec10 .wrap{min-height:620px}}
+
+html,body{background:#070e18}
+
+/* mobile: photo becomes a banner, the glass panel sits under it so no face is covered */
+@media(max-width:900px){
+ .photo .bgimg{position:relative;inset:auto;width:100%;height:300px;object-position:center 26%}
+ .photo .wrap{min-height:0;padding:0 1rem;display:block;margin-top:-2.2rem}
+ .photo .glass,.photo .glass.narrow{max-width:100%;width:100%;padding:1.4rem 1.2rem;margin:0 auto}
+ .sec10 .wrap{min-height:0;margin-top:-2.2rem}
+ .sec10 .glass{max-width:100%}
+ .sec10 .bgimg{height:340px;object-position:center 14%}
+ .sec10 .glass h2{font-size:1.5rem}
+}
+
+/* ================= v6 =================
+   mauve and plum in the palette, no pure-white rooms,
+   and glass panels that read as glass lit from inside.
+   Four glass tints: white, navy, black, turquoise. */
+:root{--vio:#7c5cff;--mauve:#c9a4e8;--plum:#150c21;--lilac:#f6f2fb}
+
+/* --- rooms --- */
+.sec2{--sk:#c9a4e8;--sm:#bdaecb;--sg:rgba(255,255,255,.05);--sg2:rgba(201,164,232,.10);--se:rgba(201,164,232,.22);--sh:rgba(255,255,255,.12);
+ background:radial-gradient(120% 90% at 50% 0%,rgba(124,92,255,.18),transparent 66%),#150c21;border-top:1px solid rgba(201,164,232,.22)}
+.sec4.lt{--sk:#6b3fb8;--sm:#5c5470;--sg2:rgba(107,63,184,.08);--se:rgba(107,63,184,.18);
+ background:radial-gradient(100% 60% at 50% 0%,rgba(124,92,255,.07),transparent 70%),#f6f2fb;border-top:1px solid rgba(107,63,184,.18)}
+.sec5{--sk:#c9a4e8;--sm:#c0b2ce;--sg:rgba(255,255,255,.05);--sg2:rgba(201,164,232,.10);--se:rgba(201,164,232,.22);--sh:rgba(255,255,255,.12);
+ background:radial-gradient(110% 80% at 12% 0%,rgba(124,92,255,.20),transparent 62%),#1a0f26;border-top:1px solid rgba(201,164,232,.20)}
+.sec7.lt{--sk:#2b6fd6;--sm:#4a6b7a;--sg2:rgba(43,111,214,.08);--se:rgba(12,140,160,.20);
+ background:#eef7fa;border-top:1px solid rgba(12,140,160,.20)}
+.sec8{--sk:#25e0d2;--sm:#93a6b5;--sg:rgba(255,255,255,.04);--se:rgba(37,224,210,.18);
+ background:radial-gradient(110% 80% at 50% 0%,rgba(37,224,210,.10),transparent 64%),#070e18;border-top:1px solid rgba(37,224,210,.18)}
+.sec9.lt{--sk:#7a3fb0;--sm:#5a5270;--sg2:rgba(122,63,176,.08);--se:rgba(122,63,176,.18);
+ background:#f7f3fc;border-top:1px solid rgba(122,63,176,.18)}
+.sec11.lt{--sk:#0b93a3;--sm:#4a6b7a;--sg2:rgba(12,140,160,.08);--se:rgba(12,140,160,.20);
+ background:#eef7fa;border-top:1px solid rgba(12,140,160,.20)}
+.sec12{--sk:#c9a4e8;--sm:#c0b2ce;--sg:rgba(255,255,255,.05);--sg2:rgba(201,164,232,.10);--se:rgba(201,164,232,.24);--sh:rgba(255,255,255,.12);
+ background:radial-gradient(110% 90% at 85% 0%,rgba(124,92,255,.22),transparent 64%),#1b0f2b;border-top:1px solid rgba(201,164,232,.22)}
+.sec14.lt{--sk:#6b3fb8;--sm:#5c5470;--sg2:rgba(107,63,184,.08);--se:rgba(107,63,184,.18);
+ background:radial-gradient(100% 60% at 50% 0%,rgba(124,92,255,.07),transparent 70%),#f6f2fb;border-top:1px solid rgba(107,63,184,.18)}
+.sec15.final{--sk:#25e0d2;--sm:#a9bccb;
+ background:radial-gradient(100% 100% at 50% 0%,rgba(37,224,210,.13),transparent 62%),#0a1020;border-top:1px solid rgba(37,224,210,.20)}
+
+/* --- the statement band: no photo, black glass over mauve light --- */
+section.stmt{position:relative;overflow:hidden;
+ background:radial-gradient(90% 130% at 82% -6%,rgba(124,92,255,.42),transparent 60%),
+            radial-gradient(85% 110% at 6% 104%,rgba(201,164,232,.30),transparent 64%),
+            radial-gradient(60% 70% at 50% 50%,rgba(124,92,255,.10),transparent 70%),
+            linear-gradient(165deg,#180e26,#2a1639 55%,#1c1029);
+ border-top:1px solid rgba(201,164,232,.22)}
+.stmt .wrap{min-height:560px;display:grid;place-items:center;padding:5rem 1.2rem}
+.stmt .glass{max-width:860px;width:100%;padding:2.7rem 2.8rem;text-align:center;border-radius:26px}
+.stmt .glass h2{color:#fff;font-size:clamp(1.7rem,3.1vw,2.8rem);margin-top:.7rem;line-height:1.35}
+.stmt .glass h2 em{font-style:normal;color:var(--mauve)}
+.stmt .glass .sub{color:#d2c6df;max-width:52ch;margin:1rem auto 0;font-size:1.02rem}
+.stmt .glass .kicker{color:var(--mauve)}
+.stmt .glass .kicker::before{background:var(--mauve)}
+
+/* --- glass lit from inside --- */
+.glass{position:relative;overflow:hidden;
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 80% at 16% -12%,rgba(255,255,255,.34),transparent 46%),
+            radial-gradient(90% 70% at 92% 108%,rgba(255,255,255,.12),transparent 52%)}
+/* white glass: milky and lit, dark ink */
+.photo .glass.white{background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(238,247,250,.82) 58%,rgba(246,242,251,.87));
+ border:1px solid rgba(255,255,255,.92);
+ box-shadow:0 0 0 1px rgba(11,34,48,.13),inset 0 1px 0 #fff,inset 0 0 60px rgba(37,224,210,.16),0 40px 90px -50px rgba(0,0,0,.9)}
+.photo .glass.white h2,.photo .glass.white h3{color:#0b2230}
+.photo .glass.white .sub,.photo .glass.white p,.photo .glass.white li{color:#3b5566}
+.photo .glass.white .kicker{color:#0b93a3}
+.photo .glass.white .kicker::before{background:#0b93a3}
+.photo .glass.white em{font-style:normal;color:#0b93a3}
+.photo .glass.white .tags span{color:#0b2230;border-color:rgba(11,34,48,.22)}
+/* navy glass */
+.photo .glass.navy{background:linear-gradient(155deg,rgba(26,48,86,.68),rgba(9,18,34,.76) 58%,rgba(20,42,72,.70));
+ border:1px solid rgba(120,190,255,.36);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 70px rgba(37,224,210,.13),0 40px 90px -50px rgba(0,0,0,.9)}
+/* black glass */
+.stmt .glass.black{background:linear-gradient(160deg,rgba(12,7,18,.80),rgba(4,2,8,.88) 58%,rgba(14,9,22,.82));
+ border:1px solid rgba(201,164,232,.36);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 90px rgba(124,92,255,.20),0 50px 100px -60px #000}
+
+/* --- turquoise glass links inside the final CTA --- */
+.sec15 .tryrow{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:2.2rem auto 0;max-width:920px}
+.sec15 .tryrow a{display:block;padding:1.15rem 1.25rem;border-radius:16px;text-decoration:none;text-align:start;
+ background:linear-gradient(155deg,rgba(37,224,210,.20),rgba(37,224,210,.05) 70%);
+ border:1px solid rgba(37,224,210,.48);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 24px 50px -34px rgba(37,224,210,.75)}
+.sec15 .tryrow b{display:block;color:#fff;font-size:.95rem;margin-bottom:.28rem}
+.sec15 .tryrow span{color:#bfe9e6;font-size:.84rem;line-height:1.5}
+
+@media(max-width:900px){
+ .stmt .wrap{min-height:0;padding:3.4rem 1rem}
+ .stmt .glass{padding:1.6rem 1.3rem;border-radius:20px}
+ .sec15 .tryrow{grid-template-columns:1fr}
+}
+
+/* statement band: the real lobby photo behind a purple scrim */
+section.stmt{position:relative;overflow:hidden}
+section.stmt .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%}
+section.stmt .scrim{position:absolute;inset:0;
+ background:linear-gradient(160deg,rgba(21,12,33,.88),rgba(42,22,57,.80) 55%,rgba(27,15,43,.90)),
+            radial-gradient(90% 130% at 82% -6%,rgba(124,92,255,.40),transparent 60%)}
+section.stmt .wrap{position:relative;z-index:2;min-height:520px}
+@media(max-width:900px){section.stmt .bgimg{object-position:center 40%}}
+
+/* floating whatsapp */
+.wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;width:58px;height:58px;border-radius:50%;
+ display:grid;place-items:center;background:linear-gradient(135deg,#25e0d2,#0ea5c6);color:#03232b;
+ box-shadow:0 10px 34px rgba(37,224,210,.40);transition:transform .3s ease,opacity .3s ease}
+.wa svg{width:30px;height:30px}
+.wa.hide,.wa.ftr{transform:translateY(120%);opacity:0;pointer-events:none}
+@media(max-width:900px){.wa{width:52px;height:52px;bottom:14px;inset-inline-end:14px}.wa svg{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="brandline">سيستم العيادات من <b>LENKX</b></span>
+      <h1>كفاية رد على نفس الأسئلة.<span>عيادتك تتحجز لوحدها</span></h1>
+      <p class="lead">البيشنت يحجز ويعرف دوره وميعاده في ثواني، والشات يرد عليه على طول.</p>
+      <div class="cta">
+        <a class="btn pri" href="#start">ابدأ 15 يوم ببلاش ←</a>
+        <a class="btn gho" href="https://lenkx-clinic.web.app/c/c1" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
+      </div>
+      <div class="trust">
+        <span><i></i>15 يوم تجربة مجانية</span>
+        <span><i></i>إعداد أول مرة مجانًا</span>
+        <span><i></i>من غير اشتراكات توكنز</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="rigwrap">
+      <div class="rig">
+        <div class="phone">
+          <div class="screen">
+            <div class="scr-top"><b>عيادة النور</b><span>☰</span></div>
+            <div class="scr-title">احجز دورك في ثواني</div>
+            <div class="doc"><span class="av"></span><div><b>د. أحمد سمير</b><span>باطنة وقلب</span></div></div>
+            <div class="doc"><span class="av"></span><div><b>د. منى عادل</b><span>نساء وتوليد</span></div></div>
+            <div class="days"><i>سبت</i><i class="on">أحد</i><i>اتنين</i><i>تلات</i></div>
+            <div class="svc"><i>كشف</i><i>استشارة</i><i>متابعة</i></div>
+            <div class="chat"><span class="b">الكشف بكام والدكتور موجود إمتى؟</span><span class="r">الكشف عند د. أحمد سمير، والدور فاضي النهارده الساعة 6:30 م</span></div>
+            <div class="go">تأكيد الحجز</div>
+            <div class="turn"><b>دورك رقم 7</b><span>الساعة 6:30 م</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc q"><b>«الكشف بكام؟»</b><span>رد فوري</span></div>
+      <div class="fc n"><b>حجز جديد</b><span>دور رقم 7</span></div>
+      <div class="fc r"><b>النهارده</b><span>حضر 18 من 24</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="sec2">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">الفيديو الترويجي</span>
+      <h2 style="margin-top:.8rem">شوف عيادتك وهي شغالة <em>في دقيقة ونص</em></h2>
+      <p class="sub">من لحظة ما البيشنت يحجز لحد ما ياخد دوره. من غير شرح طويل.</p>
+    </div>
+    <div class="vslot">
+      <div class="art"><span class="vplay">▶</span><span class="vdur">1:30</span></div>
+      <div class="cap"><span>الفيديو الترويجي للسيستم · من جوّه العيادة</span><span>دقيقة ونص</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec3 photo left">
+  <img class="bgimg" src="img/photo-booking.jpg" alt="">
+  <div class="wrap">
+    <div class="glass white">
+      <span class="kicker">عيادتك في جيبك</span>
+      <h2 style="margin-top:.7rem">من موبايلك تشوف <em>حجوزات النهارده</em> وملف أي بيشنت</h2>
+      <p class="sub">وتتابع العيادة وإنت بعيد عنها، وتظبط إعداداتها من أي مكان.</p>
+      <div class="tags"><span>الاستقبال</span><span>المواعيد</span><span>ملف البيشنت</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec4 lt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">تعرف الدوشة دي؟</span>
+        <h2 style="margin-top:.8rem">عيادتك بتتعب، <em>مش بس إنت</em></h2>
+        <p class="sub" style="margin-top:.9rem">تلات حاجات بتتكرر كل يوم في كل عيادة، وسهلة تتظبط.</p>
+      </div>
+      <div class="prows">
+        <div class="prow"><div class="ic">☎</div><div><b>التليفون مش بيبطل رن</b><p>«الكشف بكام؟» «الدكتور موجود إمتى؟» السكرتيرة بتعيدها طول اليوم، وشغلها الحقيقي واقف.</p></div></div>
+        <div class="prow"><div class="ic">✎</div><div><b>دفتر ورق وخناقة على الدور</b><p>اسم اتمسح، وميعاد اتلخبط، وبيشنت زعلان قدام باب الكشف.</p></div></div>
+        <div class="prow"><div class="ic">☾</div><div><b>بيشنت سأل 3 بالليل ومحدش رد</b><p>مستناش للصبح. حجز عند دكتور تاني.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec5">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">أقوى حاجة في السيستم</span>
+      <h2 style="margin-top:.8rem">أكتر من فرع؟ البيشنت <em>يختار فرعه بنفسه</em></h2>
+      <p class="sub">كل فرع باسمه وعنوانه وخريطته، ووقت الحجز بنسأل البيشنت هو رايح فين. الفرع بيتسجل مع الحجز ويبان للعيادة في المواعيد.</p>
+    </div>
+    <div class="spot">
+    <div class="brw">
+      <h4>بتحجز في أنهي فرع؟</h4>
+      <div class="br on"><i></i><div><b>الفرع الرئيسي</b><span>المهندسين · جامعة الدول · 10 ص لـ 9 م</span></div><span class="pin">تم الاختيار</span></div>
+      <div class="br"><i></i><div><b>فرع الدقي</b><span>ميدان المساحة · 12 م لـ 10 م</span></div></div>
+      <div class="br"><i></i><div><b>فرع مدينة نصر</b><span>عباس العقاد · 2 م لـ 11 م</span></div></div>
+      <div class="err">اختار الفرع الأول عشان تكمّل الحجز</div>
+    </div>
+      <ul class="bullets">
+        <li>كل فرع باسمه وعنوانه وخريطته وزرار الاتجاهات على صفحة العيادة.</li>
+        <li>وقت الحجز بنسأله «بتحجز في أنهي فرع؟» — من غير اختيار مفيش حجز.</li>
+        <li>الفرع بيتسجل مع الحجز ويبان للعيادة في المواعيد جنب اسم البيشنت.</li>
+        <li>عيادة بفرع واحد؟ الخطوة بتختفي والحجز زي ما هو.</li>
+        <li>عدد الفروع المسموح بيتحدد من الإعدادات، فمحدش يفتح فرع زيادة لوحده.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec7 lt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">المميزات الجديدة</span>
+      <h2 style="margin-top:.8rem">اللي زاد في السيستم <em>الشهر ده</em></h2>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k">جديد 01</div><b>الفواتير</b><p>فاتورة لكل بيشنت، تتطبع وتتسجل وتتربط بالدفع، من غير دفتر ولا حساب على الآلة.</p></div>
+      <div class="tile"><div class="k">جديد 02</div><b>المخزون</b><p>اللي في الدرج والرف: أصناف وكميات وتنبيه لما الصنف يخلص، ومعاه صور لملفات المخزون.</p></div>
+      <div class="tile"><div class="k">جديد 03</div><b>الروشتة</b><p>الروشتة بتطلع باسم العيادة ولوغوها وبيانات الدكتور، والدكتور يكتب أو يملي بس.</p></div>
+      <div class="tile"><div class="k">جديد 04</div><b>الملف الطبي</b><p>ملف واحد لكل بيشنت: الشكوى والتشخيص والتقرير والروشتة والتحاليل والأشعة والمرفقات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec8">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">قلب السيستم</span>
+      <h2 style="margin-top:.8rem"><em>سيستم واحد</em> لعيادتك كلها</h2>
+      <p class="sub">مش حجز وبس. صفحة وشات وإدارة كاملة في مكان واحد من LENKX، وتبدأ بيها من أول يوم.</p>
+    </div>
+    <div class="device">
+      <div class="dhead">
+        <div><b>لوحة العيادة والإيرادات</b>مين حضر ومين لغى ومين لسه جاي، وإيراد اليوم و7 أيام و30 يوم.</div>
+        <div><b>الحجز بالدور والتذكرة</b>البيشنت ياخد رقم دوره وميعاده، ويعدّل أو يلغي من اللينك بنفسه.</div>
+        <div><b>الشات الذكي بالعامية</b>بيرد من بيانات عيادتك إنت، ولو معندوش الإجابة بيحوّله لرقم العيادة.</div>
+      </div>
+      <div class="dash">
+        <div class="dash-top"><b>لوحة تحكم العيادة</b><span>النهارده</span></div>
+        <div class="stats">
+          <div class="stat"><b>24</b><span>حجز</span></div>
+          <div class="stat"><b>18</b><span>حضر</span></div>
+          <div class="stat"><b>3</b><span>ألغى</span></div>
+          <div class="stat"><b>6</b><span>لسه جاي</span></div>
+        </div>
+        <div class="rows">
+          <div class="row"><span>1 · محمد علي · المهندسين</span><span class="tag">حضر</span></div>
+          <div class="row"><span>2 · سارة محمود · الدقي</span><span class="tag">حضر</span></div>
+          <div class="row"><span>3 · أحمد فتحي · المهندسين</span><span class="tag w">منتظر</span></div>
+          <div class="row"><span>4 · هبة سعيد · مدينة نصر</span><span class="tag w">منتظر</span></div>
+          <div class="row"><span>5 · كريم حسن · الدقي</span><span class="tag w">منتظر</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec9 lt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">التذكير والتنبيهات</span>
+        <h2 style="margin-top:.8rem"><em>مفيش بيشنت</em> بيتهرب من ميعاده</h2>
+        <p class="sub" style="margin-top:.9rem">الرسالة بتطلع من رقم العيادة نفسه، والتنبيه بيوصلك إنت على طول.</p>
+      </div>
+      <div class="msgs">
+        <div class="msg"><div class="top"><span class="ic">✆</span>واتساب العيادة</div><b>تذكير بموعدك بكرة</b><span>الدور 7 · الساعة 6:30 م · فرع المهندسين</span></div>
+        <div class="msg"><div class="top"><span class="ic">◔</span>تنبيه للسكرتيرة</div><b>حجز جديد دلوقتي</b><span>سارة محمود · الدقي · 12:30 م</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec6 stmt">
+  <img class="bgimg" src="img/photo-lobby.jpg" alt="">
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="glass black">
+      <span class="kicker">في العيادة</span>
+      <h2>العيادة شغالة من الصبح، والنظام <em>ماسك الدوشة</em></h2>
+      <p class="sub">الاستقبال بيسجّل، والدكتور بينده، والبيشنت شايف دوره على شاشة الانتظار. مفيش حد بيسأل «أنا ورا مين» ولا ورقة بتضيع.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== tool tour: real screenshots from the system ===== */
+section.secT{--sb:#eef7fa;--sk:#0b93a3;--sm:#4a6b7a;--se:rgba(12,140,160,.20);
+ background:#eef7fa;border-top:1px solid rgba(12,140,160,.20);padding:5.4rem 0 5.8rem;color:#0b2230}
+section.secT h2{color:#0b2230}
+section.secT h2 em{font-style:normal;color:#0b93a3}
+section.secT .kicker{color:#0b93a3}
+section.secT .kicker::before{background:#0b93a3}
+section.secT .sub{color:#4a6b7a}
+.secT .head{max-width:780px}
+.tour{display:flex;flex-direction:column;gap:3.6rem;margin-top:3.4rem}
+.trow{display:grid;grid-template-columns:1.4fr .86fr;gap:2.8rem;align-items:center}
+.trow.flip{grid-template-columns:.86fr 1.4fr}
+.trow.flip .shot{order:2}
+.trow.flip .tinfo{order:1}
+.trow.wide{grid-template-columns:1fr;gap:1.5rem}
+.trow.wide .tinfo{max-width:900px}
+.trow.wide .shot{order:2}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:#fff;
+ border:1px solid rgba(12,140,160,.30);box-shadow:0 34px 70px -46px rgba(11,34,48,.62)}
+.shot .bar{display:flex;align-items:center;gap:.5rem;padding:.62rem .95rem;background:#f3f9fb;
+ border-bottom:1px solid rgba(12,140,160,.18)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:#d3e4eb;display:block;flex:0 0 auto}
+.shot .bar b{margin-inline-start:auto;font-size:.76rem;color:#4a6b7a;font-weight:800;letter-spacing:.02em}
+.shot img{display:block;width:100%;height:auto}
+.tinfo .n{display:inline-block;font-size:.76rem;font-weight:800;color:#0b93a3;letter-spacing:.16em}
+.tinfo h3{margin:.45rem 0 0;font-size:clamp(1.2rem,1.9vw,1.5rem);color:#0b2230;line-height:1.35}
+.tinfo p{margin:.65rem 0 0;color:#4a6b7a;line-height:1.9;font-size:.98rem}
+.tinfo .why{margin-top:1rem;font-size:.9rem;color:#0b2230;background:rgba(12,140,160,.08);
+ border:1px solid rgba(12,140,160,.20);border-radius:12px;padding:.6rem .9rem;line-height:1.7}
+.tinfo .why b{color:#0b93a3}
+@media(max-width:900px){
+ section.secT{padding:3.6rem 0 4rem}
+ .tour{gap:2.6rem;margin-top:2.2rem}
+ .trow,.trow.flip{grid-template-columns:1fr;gap:1.15rem}
+ .trow.flip .shot,.trow.flip .tinfo{order:0}
+ .tinfo p{font-size:.95rem}
+}
+</style>
+<section class="secT">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">من جوّه السيستم</span>
+      <h2 style="margin-top:.8rem">شوف الأدوات <em>وهي شغالة</em></h2>
+      <p class="sub">صور حقيقية من لوحة العيادة، مش رسومات. كل صورة بتوريك أداة وبتقولك بتوفرلك إيه في يومك.</p>
+    </div>
+    <div class="tour">
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المواعيد</b></div><img src="img/tool-1.webp" alt="شاشة المواعيد من لوحة العيادة"></div>
+      <div class="tinfo"><span class="n">01</span><h3>المواعيد</h3><p>حجوزات النهارده كلها في جدول واحد، وعدادات فوقه: مؤكد، انتظار، ملغي. ولكل حجز أزرار تذكير واتساب، وملف تقويم، ورابط تقييم.</p><div class="why"><b>ليه يهمك:</b>&nbsp;السكرتيرة مش بتقلّب في دفتر، والبيشنت مش مستني على التليفون.</div></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>رقم الدور وشاشة العرض</b></div><img src="img/tool-2.webp" alt="شاشة رقم الدور وشاشة العرض من لوحة العيادة"></div>
+      <div class="tinfo"><span class="n">02</span><h3>رقم الدور وشاشة العرض</h3><p>شاشة الصالة بتعرض الدور الحالي باسم البيشنت، واللي بعده، وقائمة المستنيين ورا بعض.</p><div class="why"><b>ليه يهمك:</b>&nbsp;مفيش «أنا قبل ده» ولا خناقة على باب الكشف.</div></div>
+    </div>
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>ملف البيشنت</b></div><img src="img/tool-3.webp" alt="شاشة ملف البيشنت من لوحة العيادة"></div>
+      <div class="tinfo"><span class="n">03</span><h3>ملف البيشنت</h3><p>الشكوى، وتقرير الدكتور، والعلاج في شاشة واحدة، ومنها تطبع التقرير أو الروشتة بمقاس الورق اللي تختاره.</p><div class="why"><b>ليه يهمك:</b>&nbsp;الدكتور بيلاقي الزيارة كلها قدامه، بدل ما يقلّب في ملف ورق.</div></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>الروشتة والكشف</b></div><img src="img/tool-4.webp" alt="شاشة الروشتة والكشف من لوحة العيادة"></div>
+      <div class="tinfo"><span class="n">04</span><h3>الروشتة والكشف</h3><p>الدكتور بيكتب العلاج بالتفصيل، ويختار مقاس الورق (A4، A5، A6، 80mm)، ويطبع الروشتة من نفس الشاشة.</p><div class="why"><b>ليه يهمك:</b>&nbsp;روشتة منظّمة بتحمل اسم العيادة والطبيب، مش ورقة مكتوبة بالإيد.</div></div>
+    </div>
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المخزون</b></div><img src="img/tool-6.webp" alt="شاشة المخزون من لوحة العيادة"></div>
+      <div class="tinfo"><span class="n">05</span><h3>المخزون</h3><p>كل صنف بكميته وحدّه الأدنى وحالته (متاح / تحت الحد)، وتعديل الكمية بضغطة + أو −.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تعرف الناقص قبل ما يخلص في وسط اليوم.</div></div>
+    </div>
+    <div class="trow wide">
+      <div class="tinfo"><span class="n">06</span><h3>تقييمات جوجل</h3><p>الأداة بتربط العيادة بمكانها على جوجل، وتطلب من البيشنت يقيّم بعد الزيارة، وتجمع التقييمات والتعليقات عشان ترد عليها من مكان واحد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تقييمات جوجل أول حاجة البيشنت الجديد بيبص عليها قبل ما يختار عيادة.</div></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>تقييمات جوجل</b></div><img src="img/tool-7.webp" alt="شاشة تقييمات جوجل من لوحة العيادة"></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>التذكيرات والواتساب</b></div><img src="img/tool-8.webp" alt="شاشة التذكيرات والواتساب من لوحة العيادة"></div>
+      <div class="tinfo"><span class="n">07</span><h3>التذكيرات والواتساب</h3><p>مواعيد النهارده اللي محتاجة تذكير، وباقي كام دقيقة على كل ميعاد، ومن نفس الصف تبعت واتساب أو تأكيد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;البيشنت مش هينسى الميعاد، والعيادة مش فاضية من غير سبب.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec10 photo right">
+  <img class="bgimg" src="img/photo-consult.jpg" alt="">
+  <div class="wrap">
+    <div class="glass wide navy">
+      <span class="kicker">اللي بياخده المشترك</span>
+      <h2 style="margin-top:.6rem">تشترك، تاخد <em>السيستم كامل</em> جاهز على عيادتك</h2>
+      <ul class="glist">
+        <li><b>السيستم نفسه:</b> الحجز بالدور، والشات، ولوحة العيادة، وشاشة الانتظار.</li>
+        <li><b>صفحة عيادتك للبيشنت</b> بلينك تشاركه في الواتساب والماسنجر.</li>
+        <li><b>لوحة التحكم</b> للسكرتيرة والدكاترة: المواعيد والإيراد والملفات.</li>
+        <li><b>إعداد الفروع</b> والبيشنت يختار فرعه وقت الحجز.</li>
+        <li><b>فيديوهات التدريب</b> خطوة بخطوة بالمصري، والفريق يتفرج ويبدأ.</li>
+        <li><b>دعم على الواتساب</b> طول ما إنت مشترك.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec11 lt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">فيديوهات التدريب</span>
+      <h2 style="margin-top:.8rem">إحنا بنعلّمك تستخدمه <em>درس ورا درس</em></h2>
+      <p class="sub">كل حاجة في السيستم ليها فيديو قصير بالمصري، تفتحه وقت ما تحتاجه.</p>
+    </div>
+    <div class="lessons">
+      <div class="lesson"><span class="n">1</span><div><b>الحجز والدور</b><span>من أول حجز لحد التذكرة</span></div><span class="dur">2:40</span></div>
+      <div class="lesson"><span class="n">2</span><div><b>لوحة العيادة</b><span>الاستقبال والإيراد</span></div><span class="dur">3:10</span></div>
+      <div class="lesson"><span class="n">3</span><div><b>الفواتير</b><span>إصدار وطباعة وربط بالدفع</span></div><span class="dur">2:05</span></div>
+      <div class="lesson"><span class="n">4</span><div><b>المخزون</b><span>أصناف وكميات وتنبيه</span></div><span class="dur">2:20</span></div>
+      <div class="lesson"><span class="n">5</span><div><b>الروشتة والملف الطبي</b><span>من الشكوى للتقرير</span></div><span class="dur">3:35</span></div>
+      <div class="lesson"><span class="n">6</span><div><b>الفروع والإعدادات</b><span>تجهيز العيادة من الأول</span></div><span class="dur">1:55</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec12">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">إزاي نبدأ</span>
+      <h2 style="margin-top:.8rem">تبدأ في <em>3 خطوات</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl"><div class="k">الخطوة 1</div><h3>ابعتلنا بيانات عيادتك</h3><p>الاسم والدكاترة والمواعيد على الواتساب.</p></div>
+      <div class="tl"><div class="k">الخطوة 2</div><h3>إحنا نجهزهالك بدالك</h3><p>نظبط صفحة عيادتك والشات واللوحة، والإعداد أول مرة مجانًا.</p></div>
+      <div class="tl"><div class="k">الخطوة 3</div><h3>ابعت اللينك وابدأ استقبل حجوزات</h3><p>خد اللينك وحطه في الواتساب والماسنجر، وفيديوهات تدريب بالمصري توريك كل حاجة.</p></div>
+    </div>
+    <div class="ask">
+      <div>
+        <h3>عايز تعرف السعر؟</h3>
+        <p>السعر على حسب عدد الدكاترة اللي في عيادتك. اكتب سؤالك في التعليقات أو ابعتلنا واتساب، ونقولك الرقم بالظبط على عيادتك.</p>
+      </div>
+      <div class="btns">
+        <a class="btn pri" href="#start">اسأل عن السعر</a>
+        <a class="btn gho demo-link" href="https://lenkx-clinic.web.app/c/c1" target="_blank" rel="noopener">شوف السيستم الأول</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec14 lt">
+  <div class="wrap">
+    <div class="head"><span class="kicker">أسئلة</span><h2 style="margin-top:.8rem">اللي بيسألوه <em>الدكاترة</em></h2></div>
+    <div class="faq">
+      <details open><summary>ينفع لأي تخصص؟</summary><p>أيوه. السيستم عام: بتحدد الدكاترة والتخصصات والمواعيد لعيادتك.</p></details>
+      <details><summary>ينفع أكتر من فرع؟</summary><p>أيوه. كل فرع باسمه وعنوانه وخريطته، والبيشنت يختار الفرع وقت الحجز، وإنت اللي بتحدد عدد الفروع المسموح.</p></details>
+      <details><summary>السعر كام؟</summary><p>بيتحسب على عدد الدكاترة في عيادتك، وبنقولك الرقم بالظبط في التعليقات أو على الواتساب قبل ما تبدأ.</p></details>
+      <details><summary>بيانات البيشنت عند مين؟</summary><p>على إيميل عيادتك إنت، والعيادة هي المسؤولة عنها. إحنا بنوفر الأداة بس ومش بنحتفظ بنسخة.</p></details>
+      <details><summary>محتاج أعمل إيه عشان أبدأ؟</summary><p>تبعتلنا بيانات عيادتك على الواتساب، ونجهزهالك ونديك اللينك.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec15 final" id="start">
+  <div class="wrap">
+    <h2>جرّب <em>15 يوم ببلاش</em>. من غير التزام</h2>
+    <p class="sub">ابعتلنا على الواتساب ونجهزلك عيادتك ونديك اللينك.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%2015%20%D9%8A%D9%88%D9%85%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="btn gho demo-link" href="https://lenkx-clinic.web.app/c/c1" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
+    </div>
+    <div class="tryrow">
+      <a class="demo-link" href="https://lenkx-clinic.web.app/c/c1" target="_blank" rel="noopener"><b>عيادة تجريبية</b><span>احجز زي ما البيشنت بيحجز، وشوف الشات.</span></a>
+      <a href="https://www.youtube.com/watch?v=VJ7Xxo-cm0I" target="_blank" rel="noopener"><b>فيديو: الصفحة والحجز للبيشنت</b><span>شرح بالمصري، بترجمة.</span></a>
+      <a href="https://www.youtube.com/watch?v=z0ejIE3ZU10" target="_blank" rel="noopener"><b>فيديو تدريب 2</b><span>تكملة الشرح خطوة بخطوة.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="lockup"><img src="img/logo-clear.png" alt="LENKX"><small>CLINIC</small></div>
+    <div class="fbrand">سيستم العيادات من <b>LENKX</b></div>
+    <div>© 2026</div>
+    <div class="links"><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="disclaimer.html">إخلاء المسؤولية</a><a href="#" id="shareBtn">شارك الصفحة</a></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA" aria-label="واتساب" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+(function(){
+var R='lenkx_ref',T='lenkx_ref_t',DAYS=60,ref=null;
+function clean(v){return (v||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);}
+try{
+ var q=clean(new URLSearchParams(location.search).get('ref'));
+ if(q){localStorage.setItem(R,q);localStorage.setItem(T,String(Date.now()));}
+ ref=localStorage.getItem(R);
+ var at=parseInt(localStorage.getItem(T)||'0',10);
+ if(ref&&at&&(Date.now()-at)>DAYS*864e5){localStorage.removeItem(R);localStorage.removeItem(T);ref=null;}
+}catch(e){}
+if(ref){
+ try{
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+   var u=new URL(a.href);var t=u.searchParams.get('text')||'';
+   if(t.indexOf('كود')<0){u.searchParams.set('text',t+' | كود: '+ref);a.href=u.toString();}
+  });
+ }catch(e){}
+ try{
+  document.querySelectorAll('a.demo-link').forEach(function(a){
+   var u=new URL(a.href);u.searchParams.set('ref',ref);a.href=u.toString();
+  });
+ }catch(e){}
+}
+function pageUrl(){try{if(ref)return location.origin+location.pathname+'?ref='+ref;}catch(e){}return location.origin+location.pathname;}
+var b=document.getElementById('shareBtn');
+if(b)b.addEventListener('click',function(e){
+ e.preventDefault();
+ var url=pageUrl(),txt='نظام إدارة العيادات من LENKX — حجز ومتابعة ورد تلقائي';
+ if(navigator.share){navigator.share({title:'LENKX CLINIC',text:txt,url:url}).catch(function(){});return;}
+ window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank');
+});
+var wa=document.querySelector('.wa');
+if(wa){
+ var ft=document.querySelector('footer');
+ if(ft&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(x){wa.classList.toggle('ftr',x.isIntersecting)})},{threshold:0}).observe(ft);}
+ var last=window.scrollY,t=null;
+ window.addEventListener('scroll',function(){var y=window.scrollY;
+  if(y>last+8&&y>200){wa.classList.add('hide');}
+  last=y;clearTimeout(t);t=setTimeout(function(){wa.classList.remove('hide');},700);},{passive:true});
+}
+})();
+</script>
+</body>
+</html>
