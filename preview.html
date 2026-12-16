@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LENKX CLINIC · نظام إدارة العيادات</title>
+<meta name="description" content="نظام إدارة العيادات من LENKX: صفحة العيادة على جوجل، حجز من غير مكالمة، تقييمات، شات ذكي، ولوحة عيادة كاملة.">
+<meta name="theme-color" content="#05090f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#05090f;--bg2:#071019;--ink:#eaf6f8;--mu:#8fa9b4;
+ --cy:#25e0d2;--cy2:#0bb9c9;--line:rgba(37,224,210,.16);
+ --lt:#eef7fa;--ltink:#0b2230;--ltmu:#4a6b7a;--ltline:rgba(12,140,160,.2);
+ --wrap:1180px;--r1:12px;--r2:18px;--r3:28px;
+ --sec:clamp(46px,5.4vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,Tahoma,sans-serif;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+b,strong{font-weight:600}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(18px,4vw,24px)}
+h1,h2,h3,h4{line-height:1.16;letter-spacing:-.015em;font-weight:700}
+h2{font-size:clamp(1.55rem,3.1vw,2.6rem)}
+h2 em{font-style:normal;display:block;color:var(--cy);margin-top:.26em}
+h3{font-size:clamp(1.05rem,1.6vw,1.28rem)}
+h4{font-size:1rem}
+section{position:relative;padding:var(--sec) 0}
+.head{max-width:760px}
+.head h2{margin-top:14px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--mu);text-transform:uppercase}
+.kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,var(--cy),transparent)}
+.sub{margin-top:16px;color:#b7ccd4;font-weight:300;font-size:clamp(.96rem,1.2vw,1.05rem);line-height:1.85;max-width:54ch}
+.lt{background:var(--lt);color:var(--ltink)}
+.lt .kicker{color:var(--ltmu)}
+.lt .kicker::before{background:linear-gradient(90deg,var(--cy2),transparent)}
+.lt h2 em{color:#0a93a3}
+.lt .sub{color:var(--ltmu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,#39e9db,#12c3d3);color:#04212a;box-shadow:0 1px 0 rgba(255,255,255,.45) inset}
+.btn.gho{background:transparent;color:var(--ink);border-color:rgba(255,255,255,.18)}
+.lt .btn.gho{color:var(--ltink);border-color:rgba(11,34,48,.18)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(5,9,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:128px;height:auto}
+.topbar a.mini{font-size:13px;font-weight:600;color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:9px 15px;display:inline-flex;align-items:center;gap:8px}
+.topbar a.mini i{width:6px;height:6px;border-radius:50%;background:var(--cy)}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,4.5vw,62px) 0 clamp(40px,5.5vw,78px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(62% 52% at 78% 6%,rgba(37,224,210,.13),transparent 62%),radial-gradient(46% 42% at 10% 92%,rgba(11,185,201,.09),transparent 60%),linear-gradient(180deg,#05090f,#061019 58%,#05090f)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background-image:linear-gradient(to right,rgba(37,224,210,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(37,224,210,.07) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(70% 60% at 50% 28%,#000 20%,transparent 78%);mask-image:radial-gradient(70% 60% at 50% 28%,#000 20%,transparent 78%)}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:clamp(22px,4vw,58px)}
+.hero h1{font-size:clamp(2rem,4.1vw,3.4rem);line-height:1.1;text-wrap:balance}
+.hero h1 span{display:block;color:var(--cy);margin-top:.18em}
+.lead{margin-top:18px;font-size:clamp(.97rem,1.3vw,1.07rem);line-height:1.85;color:#b7ccd4;font-weight:300;max-width:44ch}
+.cta{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.trust span{display:flex;align-items:center;gap:9px;font-size:13px;color:#9fb8c1}
+.trust i{width:5px;height:5px;border-radius:50%;background:var(--cy)}
+.trust span+span::before{content:"";width:1px;height:13px;background:rgba(255,255,255,.13);margin-inline-end:7px}
+/* phone */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone{position:relative;width:min(352px,82vw);aspect-ratio:9/18.4;border-radius:40px;padding:10px;background:linear-gradient(160deg,#1b2b38,#0a141d 45%,#16232e);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 36px 80px -34px rgba(0,0,0,.9)}
+.phone::after{content:"";position:absolute;inset:0;border-radius:40px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.09),transparent 34%)}
+.screen{height:100%;border-radius:30px;overflow:hidden;background:#070f16;display:flex;flex-direction:column;padding:15px 13px 12px;gap:8px}
+.scr-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#8fa9b4}
+.scr-title{font-size:12.5px;font-weight:700;color:#eaf6f8;text-align:center}
+.doc{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 10px}
+.doc .av{width:20px;height:20px;border-radius:50%;background:linear-gradient(140deg,#2b4a58,#12222c);flex:0 0 auto}
+.doc b{display:block;font-size:11px;color:#e6f2f5}
+.doc span{display:block;font-size:9px;color:#8fa9b4}
+.days,.svc{display:flex;gap:5px}
+.days i,.svc i{flex:1;text-align:center;font-size:9px;font-style:normal;color:#8fa9b4;border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:5px 0}
+.days i.on{background:rgba(37,224,210,.14);border-color:rgba(37,224,210,.4);color:#9ff3ea}
+.chat{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.chat .b,.chat .r{font-size:9.5px;line-height:1.6;border-radius:10px;padding:7px 9px;max-width:94%}
+.chat .b{background:rgba(255,255,255,.06);color:#d7e6ea;align-self:flex-start}
+.chat .r{background:rgba(37,224,210,.13);color:#bff3ee;align-self:flex-end}
+.go{margin-top:auto;background:linear-gradient(180deg,#39e9db,#12c3d3);color:#04212a;font-size:11.5px;font-weight:700;text-align:center;border-radius:10px;padding:10px 0}
+.turn{text-align:center;font-size:9.5px;color:#8fa9b4}
+.turn b{display:block;font-size:11px;color:#eaf6f8}
+.fc{display:none}
+.fc{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:7px 14px;font-size:11.5px;color:#9fb8c1}
+.fc b{color:#eaf6f8;font-size:11.5px}
+.fcrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* band layout helpers */
+.hb{display:grid;gap:clamp(26px,3.5vw,54px)}
+/* secH steps */
+.secH .hb{grid-template-columns:1fr}
+.hb-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:8px}
+.hb-step{border:1px solid rgba(255,255,255,.09);border-radius:var(--r2);padding:20px 18px;background:rgba(255,255,255,.02)}
+.hb-step b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);color:var(--cy);font-size:13px;margin-bottom:10px}
+.hb-step span{display:block;font-size:14.5px;color:#cfe3e9}
+.hb-step.on{border-color:rgba(37,224,210,.4);background:rgba(37,224,210,.07)}
+.hb-step.on b{background:var(--cy);color:#04212a;border-color:var(--cy)}
+.hb-step.on span{color:#eaf6f8;font-weight:600}
+.hb-arrow{color:rgba(37,224,210,.5);font-size:15px}
+/* secH3 night timeline */
+.secH3 .hb{grid-template-columns:1fr 1fr;align-items:center}
+.hb-night{border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+.nrow{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 14px;border-radius:12px;align-items:start}
+.nrow+.nrow{border-top:1px solid rgba(255,255,255,.06)}
+.nrow .t{font-size:12px;color:var(--cy);font-weight:600;letter-spacing:.04em;padding-top:2px}
+.nrow .d{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);display:none}
+.nrow p{font-size:14px;color:#c3d6dd;grid-column:2}
+.nrow.on{background:rgba(37,224,210,.06)}
+.nrow.on p{color:#eaf6f8}
+/* secH4 map */
+.secH4 .hb{grid-template-columns:1fr 1fr;align-items:center}
+.hb-map{position:relative;border:1px solid rgba(255,255,255,.08);border-radius:var(--r3);padding:26px;background:radial-gradient(120% 90% at 70% 0%,rgba(37,224,210,.1),transparent 60%),#08131c;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
+.hb-map::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(to right,rgba(37,224,210,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(37,224,210,.09) 1px,transparent 1px);background-size:34px 34px}
+.mpin{position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(37,224,210,.16);border:1px solid rgba(37,224,210,.5);color:var(--cy);font-size:18px}
+.mcard{position:relative;background:#0b1a24;border:1px solid rgba(255,255,255,.09);border-radius:var(--r2);padding:16px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mrow b{font-size:15px;color:#eaf6f8}
+.mstars{color:#ffce4d;font-size:12px;letter-spacing:2px}
+.msub{font-size:12px;color:#8fa9b4;margin-top:4px}
+.mtags{display:flex;gap:8px;margin-top:12px}
+.mtag{font-size:11px;color:#8fa9b4;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 11px}
+.mtag.on{color:#04212a;background:var(--cy);border-color:var(--cy);font-weight:600}
+/* secH5 ask */
+.secH5 .hb{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hb-ask{max-width:none}
+.aq{display:flex;align-items:center;gap:12px;border:1px solid rgba(37,224,210,.28);border-radius:999px;padding:15px 20px;background:rgba(37,224,210,.05)}
+.aq .mag{width:18px;height:18px;flex:0 0 auto;color:var(--cy)}
+.aq .mag svg{width:18px;height:18px;display:block}
+.aq .q{font-size:clamp(.95rem,1.6vw,1.12rem);color:#eaf6f8}
+.aq .caret{width:1px;height:20px;background:var(--cy);margin-inline-start:2px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.aqnote{font-size:12.5px;color:var(--mu);margin-top:10px;padding-inline-start:6px}
+.achips{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0;max-width:none}
+.achip{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.08);border-radius:var(--r1);padding:13px 15px;font-size:13px;color:#c3d6dd;background:rgba(255,255,255,.02)}
+.achip i{width:6px;height:6px;border-radius:50%;background:var(--cy);flex:0 0 auto}
+/* video */
+.vslot{display:block;margin-top:30px;border:1px solid rgba(255,255,255,.09);border-radius:var(--r3);overflow:hidden;background:#08131c}
+.vslot .art{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(140deg,#0c2230,#071019);display:flex;align-items:center;justify-content:center}
+.vslot .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.vslot .art::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%,rgba(5,9,15,.35),rgba(5,9,15,.85))}
+.vplay{position:relative;z-index:2;width:70px;height:70px;border-radius:50%;background:rgba(37,224,210,.14);border:1px solid rgba(37,224,210,.5);color:var(--cy);display:flex;align-items:center;justify-content:center;font-size:20px}
+.vdur{position:absolute;z-index:2;inset-inline-start:16px;bottom:14px;font-size:12px;color:#eaf6f8;background:rgba(5,9,15,.72);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 9px}
+.vslot .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;font-size:13px;color:#9fb8c1;border-top:1px solid rgba(255,255,255,.07)}
+/* lessons */
+.lessons{margin-top:30px;border-top:1px solid var(--ltline)}
+.lesson{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:18px 4px;border-bottom:1px solid var(--ltline);transition:background .15s}
+.lesson:hover{background:rgba(12,140,160,.05)}
+.lesson .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--ltline);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#0a93a3}
+.lesson b{display:block;font-size:15.5px;color:var(--ltink)}
+.lesson div span{font-size:12.5px;color:var(--ltmu)}
+.lesson .dur{font-size:12.5px;color:#0a93a3;font-weight:600}
+/* tour */
+.tour{margin-top:30px;display:grid;gap:clamp(30px,4.5vw,58px)}
+.trow{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,3.5vw,48px);align-items:center}
+.trow.flip{grid-template-columns:.85fr 1.15fr}
+.trow.flip .tinfo{order:-1}
+.trow.wide{grid-template-columns:1fr}
+.shot{border:1px solid rgba(255,255,255,.1);border-radius:var(--r2);overflow:hidden;background:#08131c}
+.shot .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.shot .bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16)}
+.shot .bar b{margin-inline-start:auto;font-size:11px;color:#8fa9b4;font-weight:500}
+.shot>img{width:100%;height:auto}
+.zdet{display:none;margin:0;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.zdet img{width:100%;height:auto;border-radius:8px}
+.zdet figcaption{font-size:11px;color:#7d97a3;margin-top:8px}
+.tinfo .n{font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--cy)}
+.tinfo h3{margin-top:10px}
+.tinfo p{margin-top:12px;font-size:14.5px;color:#b7ccd4;line-height:1.85}
+.why{margin-top:16px;border-inline-start:2px solid rgba(37,224,210,.4);padding-inline-start:14px;font-size:13.5px;color:#9fb8c1}
+.why b{display:block;color:var(--cy);font-size:12px;letter-spacing:.06em;margin-bottom:4px}
+/* split + problems */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,64px);align-items:center}
+.prows{margin-top:26px;display:grid;gap:12px}
+.prow{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--ltline);border-radius:var(--r2);background:#fff}
+.prow .ic{width:34px;height:34px;border-radius:10px;background:rgba(12,140,160,.08);color:#0a93a3;display:flex;align-items:center;justify-content:center;font-size:15px}
+.prow b{display:block;font-size:15px;color:var(--ltink)}
+.prow p{font-size:13.5px;color:var(--ltmu);line-height:1.75;margin-top:4px}
+/* branches */
+.spot{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4vw,60px);align-items:center;margin-top:34px}
+.brw{border:1px solid rgba(255,255,255,.09);border-radius:var(--r3);padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.brw h4{font-size:13px;color:#9fb8c1;font-weight:500;margin-bottom:14px}
+.br{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);padding:13px 15px;background:#08131c}
+.br+.br{margin-top:10px}
+.br i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+.br b{display:block;font-size:14.5px;color:#eaf6f8}
+.br span{font-size:12px;color:#8fa9b4}
+.br.on{border-color:rgba(37,224,210,.45);background:rgba(37,224,210,.07)}
+.br.on i{border-color:var(--cy);background:radial-gradient(circle at 50% 50%,var(--cy) 0 40%,transparent 42%)}
+.br .pin{font-size:11px;color:#04212a;background:var(--cy);border-radius:999px;padding:3px 10px;font-weight:600}
+.err{margin-top:14px;font-size:12.5px;color:#ffb4a8;border:1px solid rgba(255,120,100,.3);background:rgba(255,120,100,.07);border-radius:10px;padding:10px 13px}
+.bullets{display:grid;gap:12px;margin-top:4px}
+.bullets li{position:relative;padding-inline-start:20px;font-size:14.5px;color:#c3d6dd;line-height:1.8}
+.bullets li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:7px;height:1px;background:var(--cy)}
+/* dashboard */
+.device{margin-top:34px;border:1px solid rgba(255,255,255,.1);border-radius:var(--r3);overflow:hidden;background:#08131c}
+.dhead{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(255,255,255,.08)}
+.dhead>div{padding:16px 18px;font-size:13px;color:#c3d6dd;border-inline-end:1px solid rgba(255,255,255,.07)}
+.dhead>div:last-child{border:0}
+.dhead b{font-weight:500}
+.dash{padding:20px}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dash-top b{font-size:14px;color:#eaf6f8}
+.dash-top span{font-size:11.5px;color:#8fa9b4;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{border:1px solid rgba(255,255,255,.08);border-radius:var(--r1);padding:12px 14px;background:rgba(255,255,255,.02)}
+.stat b{display:block;font-size:22px;color:var(--cy);line-height:1.2}
+.stat span{font-size:11.5px;color:#8fa9b4}
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid rgba(255,255,255,.07);border-radius:10px;font-size:12.5px;color:#c3d6dd}
+.row .tag{font-size:10.5px;color:#9ff3ea;background:rgba(37,224,210,.12);border:1px solid rgba(37,224,210,.3);border-radius:999px;padding:3px 9px}
+.row .tag.w{color:#ffd79a;background:rgba(255,200,100,.1);border-color:rgba(255,200,100,.26)}
+/* photo sections */
+.photo{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8vw,110px) 0}
+.photo .bgimg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,9,15,.86),rgba(5,9,15,.45) 58%,rgba(5,9,15,.7))}
+.photo.right::after{background:linear-gradient(270deg,rgba(5,9,15,.86),rgba(5,9,15,.45) 58%,rgba(5,9,15,.7))}
+.photo .wrap{display:flex}
+.photo.left .wrap{justify-content:flex-end}
+.photo.right .wrap{justify-content:flex-start}
+.photo.stmt .wrap{justify-content:center}
+.glass{max-width:520px;background:rgba(8,19,28,.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:var(--r3);padding:clamp(24px,3vw,38px)}
+.glass.white{background:rgba(238,247,250,.94);color:var(--ltink);border-color:rgba(255,255,255,.5)}
+.glass.white .sub{color:var(--ltmu)}
+.glass.white h2 em{color:#0a93a3}
+.glass.white .kicker{color:var(--ltmu)}
+.glass.black{background:rgba(4,8,12,.8);border-color:rgba(255,255,255,.12);max-width:640px;text-align:center}
+.glass.navy{background:rgba(6,22,34,.82);max-width:560px}
+.glass.wide{max-width:620px}
+.glass h2{font-size:clamp(1.45rem,2.6vw,2.2rem)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{font-size:12px;border:1px solid rgba(11,34,48,.18);border-radius:999px;padding:5px 12px;color:#0a6c7a}
+.glist{margin-top:22px;display:grid;gap:10px}
+.glist li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14px;color:#c3d6dd;align-items:baseline}
+.glist li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cy);margin-top:7px}
+.glist b{font-weight:600;color:#eaf6f8}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.tile{border:1px solid var(--ltline);border-radius:var(--r2);padding:22px;background:#fff}
+.tile .k{font-size:11px;letter-spacing:.14em;color:#0a93a3;font-weight:600}
+.tile b{display:block;font-size:17px;color:var(--ltink);margin-top:10px}
+.tile p{font-size:13.5px;color:var(--ltmu);line-height:1.8;margin-top:8px}
+/* reminders */
+.msgs{display:grid;gap:12px;margin-top:26px}
+.msg{border:1px solid var(--ltline);border-radius:var(--r2);padding:16px 18px;background:#fff}
+.msg .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.msg .ic{width:26px;height:26px;border-radius:8px;background:rgba(12,140,160,.08);color:#0a93a3;display:flex;align-items:center;justify-content:center;font-size:12px}
+.msg .top b{font-size:14px;color:var(--ltink)}
+.msg .top span{font-size:11.5px;color:var(--ltmu);margin-inline-start:auto}
+/* steps */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.tl{border:1px solid rgba(255,255,255,.09);border-radius:var(--r2);padding:22px;background:rgba(255,255,255,.02)}
+.tl .k{font-size:11px;letter-spacing:.14em;color:var(--cy);font-weight:600}
+.tl h3{margin-top:10px;font-size:16px}
+.tl p{font-size:13.5px;color:#b7ccd4;line-height:1.8;margin-top:8px}
+.ask{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:26px;border:1px solid rgba(37,224,210,.28);border-radius:var(--r3);padding:clamp(22px,3vw,32px);background:linear-gradient(120deg,rgba(37,224,210,.08),rgba(37,224,210,.02))}
+.ask h3{font-size:clamp(1.1rem,1.9vw,1.45rem)}
+.ask p{font-size:14px;color:#b7ccd4;margin-top:8px;line-height:1.8}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+/* faq */
+.faq{margin-top:30px;border-top:1px solid var(--ltline)}
+details{border-bottom:1px solid var(--ltline)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;font-size:15.5px;font-weight:600;color:var(--ltink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#0a93a3;font-size:20px;line-height:1;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{padding:0 2px 20px;font-size:14px;color:var(--ltmu);line-height:1.85;max-width:70ch}
+/* final */
+.final{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(64px,9vw,120px) 0}
+.final::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 50% 0%,rgba(37,224,210,.16),transparent 62%),#05090f}
+.final h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+.final .sub{margin-inline:auto}
+.final .cta{justify-content:center}
+.tryrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;text-align:start}
+.tryrow a{border:1px solid rgba(255,255,255,.09);border-radius:var(--r2);padding:16px 18px;background:rgba(255,255,255,.02);display:block}
+.tryrow b{display:block;font-size:14px;color:#eaf6f8}
+.tryrow span{font-size:12.5px;color:#8fa9b4;margin-top:4px;display:block}
+/* footer */
+footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;background:#05090f}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lockup{display:flex;align-items:center;gap:8px}
+.lockup img{width:104px}
+.lockup small{font-size:8.5px;letter-spacing:.4em;color:var(--mu)}
+.fbrand{font-size:12.5px;color:var(--mu)}
+.fbrand b{font-family:'Cinzel',serif;color:#eaf6f8;letter-spacing:.1em;font-weight:600}
+footer .links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}
+footer .links a{border-bottom:1px solid transparent}
+footer .links a:hover{border-color:rgba(37,224,210,.4)}
+footer .wa{display:inline-flex;align-items:center;gap:7px;color:var(--cy)}
+footer .wa svg{width:15px;height:15px}
+/* responsive */
+@media(max-width:980px){
+ .hero .wrap{grid-template-columns:1fr;gap:34px}
+ .hero .copy{max-width:none}
+ .secH3 .hb,.secH4 .hb,.secH5 .hb,.split,.spot,.trow,.trow.flip{grid-template-columns:1fr}
+ .trow.flip .tinfo{order:0}
+ .tiles,.timeline,.stats,.tryrow,.achips,.dhead{grid-template-columns:1fr 1fr}
+ .dhead>div:nth-child(2){border-inline-end:0}
+ .ask{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .hb-steps{grid-template-columns:1fr;gap:8px}
+ .hb-arrow{transform:rotate(90deg);justify-self:center}
+ .stats,.achips,.tryrow{grid-template-columns:1fr 1fr}
+ .dhead{grid-template-columns:1fr}
+ .dhead>div{border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.07)}
+ .lessons .lesson{grid-template-columns:auto 1fr;gap:12px}
+ .lesson .dur{grid-column:2;justify-self:start}
+ .glass{max-width:none}
+ .tiles{grid-template-columns:1fr}
+}
+/* floating whatsapp */
+a.wa{position:fixed;inset-inline-start:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;background:#12b886;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12)}
+a.wa svg{width:26px;height:26px}
+@media(max-width:620px){a.wa{width:48px;height:48px;inset-inline-start:14px;bottom:14px}a.wa svg{width:24px;height:24px}}
+
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="#start"><img src="img/logo-clear.png" alt="LENKX CLINIC" width="128" height="38"></a>
+  <a class="mini" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA" target="_blank" rel="noopener"><i></i>كلمنا على واتساب</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <span class="kicker">صفحة العيادة على جوجل</span>
+      <h1>عيادتك على جوجل.<span>والحجز من غير مكالمة</span></h1>
+      <p class="lead">التقييمات بتتجمع في مكان واحد، ونسبة ظهورك على جوجل قدام عينك، والحجز ييجي لوحده من غير مكالمة.</p>
+      <div class="cta">
+        <a class="btn pri demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
+      </div>
+      <div class="trust">
+        <span><i></i>تقييمات جوجل بتزيد</span>
+        <span><i></i>حجز من غير مكالمة</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone">
+        <div class="screen">
+          <div class="scr-top"><b>عيادة النور</b><span>☰</span></div>
+          <div class="scr-title">احجز دورك في ثواني</div>
+          <div class="doc"><span class="av"></span><div><b>د. أحمد سمير</b><span>باطنة وقلب</span></div></div>
+          <div class="doc"><span class="av"></span><div><b>د. منى عادل</b><span>نساء وتوليد</span></div></div>
+          <div class="days"><i>سبت</i><i class="on">أحد</i><i>اتنين</i><i>تلات</i></div>
+          <div class="svc"><i>كشف</i><i>استشارة</i><i>متابعة</i></div>
+          <div class="chat"><span class="b">الكشف بكام والدكتور موجود إمتى؟</span><span class="r">الكشف عند د. أحمد سمير، والدور فاضي النهارده الساعة 6:30 م</span></div>
+          <div class="go">تأكيد الحجز</div>
+          <div class="turn"><b>دورك رقم 7</b><span>الساعة 6:30 م</span></div>
+        </div>
+      </div>
+      <div class="fcrow">
+        <span class="fc q"><b>«الكشف بكام؟»</b> رد فوري</span>
+        <span class="fc n"><b>حجز جديد</b> دور رقم 7</span>
+        <span class="fc r"><b>النهارده</b> حضر 18 من 24</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="secH">
+  <div class="wrap">
+    <div class="hb">
+      <div class="head">
+        <span class="kicker">مرة واحدة وبس</span>
+        <h2 style="margin-top:.8rem">اظبط السيستم وسيبه. <em>هو هيجيب البيشنت</em></h2>
+        <p class="sub">مرة واحدة في الأول: المواعيد والصفحة والشات. بعد كده مفيش حاجة تتظبط كل يوم. البيشنت بيحجز لوحده، ولينك التقييم جاهز على كل حجز، والصفحة بتفضل شغالة وإنت في الكشف.</p>
+      </div>
+      <div class="hb-steps">
+        <div class="hb-step"><b>1</b><span>تظبطه مرة</span></div>
+        <div class="hb-arrow">←</div>
+        <div class="hb-step"><b>2</b><span>تسيبه</span></div>
+        <div class="hb-arrow">←</div>
+        <div class="hb-step on"><b>3</b><span>الحجز ييجي</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secH3">
+  <div class="wrap">
+    <div class="hb">
+      <div class="head">
+        <span class="kicker">العيادة مش بتقفل</span>
+        <h2 style="margin-top:.8rem">خليك دايماً أونلاين. <em>البيشنت هيلاقيك</em></h2>
+        <p class="sub">الساعة تلاتة بالليل البيشنت بيسأل ويحجز، والشات بيرد من بيانات عيادتك إنت. إنت نايم، والحجز شغال، والصبح بتلاقي المواعيد مستنياك على اللوحة.</p>
+      </div>
+      <div class="hb-night">
+        <div class="nrow"><span class="t">2:14 ص</span><span class="d"></span><p>بيشنت سأل عن الكشف، والشات رد عليه</p></div>
+        <div class="nrow"><span class="t">2:16 ص</span><span class="d"></span><p>حجز ميعاد بكرة 6:30 م وخد رقم دوره</p></div>
+        <div class="nrow on"><span class="t">7:40 ص</span><span class="d"></span><p>الحجز مستنيك على لوحة العيادة</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secH4">
+  <div class="wrap">
+    <div class="hb">
+      <div class="head">
+        <span class="kicker">التقييم على الخريطة</span>
+        <h2 style="margin-top:.8rem">تقييمك بيزيد على الخريطة. <em>والبيشنت بيوصلك بسهولة</em></h2>
+        <p class="sub">بعد الزيارة، لينك التقييم موجود على حجز البيشنت، وتبعتهوله بالواتساب ومعاه رسالة جاهزة. والتقييم بيظهر على خريطة جوجل، في نفس المكان اللي الناس بتدور فيه على عيادة. اللي يلاقيك بيدوس اتجاهات ويحجز، من غير ما يسأل حد.</p>
+      </div>
+      <div class="hb-map">
+        <div class="mpin">★</div>
+        <div class="mcard">
+          <div class="mrow"><b>عيادتك</b><span class="mstars">★★★★★</span></div>
+          <div class="msub">تقييمات البيشنت على جوجل</div>
+          <div class="mtags"><span class="mtag">اتجاهات</span><span class="mtag on">احجز</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secH5">
+  <div class="wrap">
+    <div class="hb">
+      <div class="head">
+        <span class="kicker">قبل ما يخرج من البيت</span>
+        <h2 style="margin-top:.8rem">البيشنت بيسأل قبل ما ييجي. <em>والذكاء الاصطناعي بيرشحك</em></h2>
+        <p class="sub">البيشنت بيسأل ChatGPT أو جوجل: مين أحسن دكتور في الدقي؟ والذكاء الاصطناعي بيدور على أوضح إجابة على النت، واللي إجابته أوضح هو اللي بيتسمى. إحنا بنخلي إجابة عيادتك هي الأوضح: بيانات العيادة صح، وتقييمات حقيقية، وصفحة مكتوبة بنفس الكلمات اللي البيشنت بيسأل بيها.</p>
+      </div>
+      <div class="hb-ask">
+        <div class="aq"><span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.4 15.4 21 21"></path></svg></span><span class="q">مين أحسن دكتور في الدقي؟</span><span class="caret"></span></div>
+        <div class="aqnote">الذكاء الاصطناعي بيدور على أوضح إجابة</div>
+        <div class="achips">
+          <div class="achip"><i></i>بيانات العيادة والتخصص والمواعيد مظبوطة</div>
+          <div class="achip"><i></i>تقييمات حقيقية من البيشنت على جوجل</div>
+          <div class="achip"><i></i>صفحة مكتوبة بالكلمات اللي البيشنت بيسأل بيها</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec2">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">الفيديو الكامل</span>
+      <h2 style="margin-top:.8rem">شوف السيستم شغال <em>من جوّه العيادة</em></h2>
+      <p class="sub">تدريب العيادات — الفيديو الكامل: من أول ما البيشنت يفتح اللينك، للحجز، للوحة العيادة والإعدادات.</p>
+    </div>
+    <a class="vslot" href="https://www.youtube.com/watch?v=aD9_Oa5zAAs" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
+      <div class="art"><img src="img/tool-1.webp" alt="شاشة من لوحة العيادة" width="1260" height="788"><span class="vplay">▶</span><span class="vdur">13:14</span></div>
+      <div class="cap"><span>تدريب العيادات · الفيديو الكامل</span><span>13:14</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="sec11 lt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">فيديوهات التدريب</span>
+      <h2 style="margin-top:.8rem">إحنا بنعلّمك تستخدمه <em>درس ورا درس</em></h2>
+      <p class="sub">كل حاجة في السيستم ليها فيديو قصير بالمصري، تفتحه وقت ما تحتاجه.</p>
+    </div>
+    <div class="lessons">
+      <a class="lesson" href="https://www.youtube.com/watch?v=VJ7Xxo-cm0I" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">1</span><div><b>الصفحة والحجز للمريض</b><span>الجزء 1 من 4</span></div><span class="dur">4:37</span></a>
+      <a class="lesson" href="https://www.youtube.com/watch?v=z0ejIE3ZU10" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">2</span><div><b>لوحة العيادة: الأساسيات</b><span>الجزء 2 من 4</span></div><span class="dur">2:16</span></a>
+      <a class="lesson" href="https://www.youtube.com/watch?v=FyN5mqMjRA4" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">3</span><div><b>ملفات المرضى والشات والنسخ الاحتياطي</b><span>الجزء 3 من 4</span></div><span class="dur">2:53</span></a>
+      <a class="lesson" href="https://www.youtube.com/watch?v=ewMyqfPaGTY" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">4</span><div><b>الإعدادات والإضافات والختام</b><span>الجزء 4 من 4</span></div><span class="dur">3:29</span></a>
+      <a class="lesson" href="https://www.youtube.com/watch?v=aD9_Oa5zAAs" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">5</span><div><b>الفيديو الكامل</b><span>الأربع أجزاء في فيديو واحد</span></div><span class="dur">13:14</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="secT">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">من جوّه السيستم</span>
+      <h2 style="margin-top:.8rem">شوف الأدوات <em>وهي شغالة</em></h2>
+      <p class="sub">صور حقيقية من لوحة العيادة، مش رسومات. كل صورة بتوريك أداة وبتقولك بتوفرلك إيه في يومك.</p>
+    </div>
+    <div class="tour">
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المواعيد</b></div><img src="img/tool-1.webp" alt="شاشة المواعيد من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-1-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">01</span><h3>المواعيد</h3><p>حجوزات النهارده كلها في جدول واحد، وعدادات فوقه: مؤكد، انتظار، ملغي. ولكل حجز أزرار تذكير واتساب، وملف تقويم، ورابط تقييم.</p><div class="why"><b>ليه يهمك:</b>&nbsp;السكرتيرة مش بتقلّب في دفتر، والبيشنت مش مستني على التليفون.</div></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>رقم الدور وشاشة العرض</b></div><img src="img/tool-2.webp" alt="شاشة رقم الدور وشاشة العرض من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-2-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">02</span><h3>رقم الدور وشاشة العرض</h3><p>شاشة الصالة بتعرض الدور الحالي باسم البيشنت، واللي بعده، وقائمة المستنيين ورا بعض.</p><div class="why"><b>ليه يهمك:</b>&nbsp;مفيش «أنا قبل ده» ولا خناقة على باب الكشف.</div></div>
+    </div>
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>ملف البيشنت</b></div><img src="img/tool-3.webp" alt="شاشة ملف البيشنت من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-3-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">03</span><h3>ملف البيشنت</h3><p>الشكوى، وتقرير الدكتور، والعلاج في شاشة واحدة، ومنها تطبع التقرير أو الروشتة بمقاس الورق اللي تختاره.</p><div class="why"><b>ليه يهمك:</b>&nbsp;الدكتور بيلاقي الزيارة كلها قدامه، بدل ما يقلّب في ملف ورق.</div></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>الروشتة والكشف</b></div><img src="img/tool-4.webp" alt="شاشة الروشتة والكشف من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-4-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">04</span><h3>الروشتة والكشف</h3><p>الدكتور بيكتب العلاج بالتفصيل، ويختار مقاس الورق (A4، A5، A6، 80mm)، ويطبع الروشتة من نفس الشاشة.</p><div class="why"><b>ليه يهمك:</b>&nbsp;روشتة منظّمة بتحمل اسم العيادة والطبيب، مش ورقة مكتوبة بالإيد.</div></div>
+    </div>
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المخزون</b></div><img src="img/tool-6.webp" alt="شاشة المخزون من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-6-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">05</span><h3>المخزون</h3><p>كل صنف بكميته وحدّه الأدنى وحالته (متاح / تحت الحد)، وتعديل الكمية بضغطة + أو −.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تعرف الناقص قبل ما يخلص في وسط اليوم.</div></div>
+    </div>
+    <div class="trow wide">
+      <div class="tinfo"><span class="n">06</span><h3>تقييمات جوجل</h3><p>الأداة بتربط العيادة بمكانها على جوجل، ولينك التقييم جاهز على كل حجز تبعته للبيشنت، والتقييمات والتعليقات بتتجمع عشان ترد عليها من مكان واحد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تقييمات جوجل أول حاجة البيشنت الجديد بيبص عليها قبل ما يختار عيادة.</div></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>تقييمات جوجل</b></div><img src="img/tool-7.webp?v=21" alt="شاشة تقييمات جوجل من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-7-side.webp?v=21" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>التذكيرات والواتساب</b></div><img src="img/tool-8.webp" alt="شاشة التذكيرات والواتساب من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-8-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">07</span><h3>التذكيرات والواتساب</h3><p>مواعيد النهارده اللي محتاجة تذكير، وباقي كام دقيقة على كل ميعاد، ومن نفس الصف تبعت واتساب أو تأكيد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;البيشنت مش هينسى الميعاد، والعيادة مش فاضية من غير سبب.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec4 lt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">تعرف الدوشة دي؟</span>
+        <h2 style="margin-top:.8rem">عيادتك بتتعب، <em>مش بس إنت</em></h2>
+        <p class="sub" style="margin-top:.9rem">تلات حاجات بتتكرر كل يوم في كل عيادة، وسهلة تتظبط.</p>
+      </div>
+      <div class="prows">
+        <div class="prow"><div class="ic">☎</div><div><b>التليفون مش بيبطل رن</b><p>«الكشف بكام؟» «الدكتور موجود إمتى؟» السكرتيرة بتعيدها طول اليوم، وشغلها الحقيقي واقف.</p></div></div>
+        <div class="prow"><div class="ic">✎</div><div><b>دفتر ورق وخناقة على الدور</b><p>اسم اتمسح، وميعاد اتلخبط، وبيشنت زعلان قدام باب الكشف.</p></div></div>
+        <div class="prow"><div class="ic">☾</div><div><b>بيشنت سأل 3 بالليل ومحدش رد</b><p>مستناش للصبح. حجز عند دكتور تاني.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec5">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">أقوى حاجة في السيستم</span>
+      <h2 style="margin-top:.8rem">أكتر من فرع؟ البيشنت <em>يختار فرعه بنفسه</em></h2>
+      <p class="sub">كل فرع باسمه وعنوانه وخريطته، ووقت الحجز بنسأل البيشنت هو رايح فين. الفرع بيتسجل مع الحجز ويبان للعيادة في المواعيد.</p>
+    </div>
+    <div class="spot">
+    <div class="brw">
+      <h4>بتحجز في أنهي فرع؟</h4>
+      <div class="br on"><i></i><div><b>الفرع الرئيسي</b><span>المهندسين · جامعة الدول · 10 ص لـ 9 م</span></div><span class="pin">تم الاختيار</span></div>
+      <div class="br"><i></i><div><b>فرع الدقي</b><span>ميدان المساحة · 12 م لـ 10 م</span></div></div>
+      <div class="br"><i></i><div><b>فرع مدينة نصر</b><span>عباس العقاد · 2 م لـ 11 م</span></div></div>
+      <div class="err">اختار الفرع الأول عشان تكمّل الحجز</div>
+    </div>
+      <ul class="bullets">
+        <li>كل فرع باسمه وعنوانه وخريطته وزرار الاتجاهات على صفحة العيادة.</li>
+        <li>وقت الحجز بنسأله «بتحجز في أنهي فرع؟» — من غير اختيار مفيش حجز.</li>
+        <li>الفرع بيتسجل مع الحجز ويبان للعيادة في المواعيد جنب اسم البيشنت.</li>
+        <li>عيادة بفرع واحد؟ الخطوة بتختفي والحجز زي ما هو.</li>
+        <li>عدد الفروع المسموح بيتحدد من الإعدادات، فمحدش يفتح فرع زيادة لوحده.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec8">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">قلب السيستم</span>
+      <h2 style="margin-top:.8rem"><em>سيستم واحد</em> لعيادتك كلها</h2>
+      <p class="sub">مش حجز وبس. صفحة وشات وإدارة كاملة في مكان واحد من LENKX، وتبدأ بيها من أول يوم.</p>
+    </div>
+    <div class="device">
+      <div class="dhead">
+        <div><b>لوحة العيادة والإيرادات</b>مين حضر ومين لغى ومين لسه جاي، وإيراد اليوم و7 أيام و30 يوم.</div>
+        <div><b>الحجز بالدور والتذكرة</b>البيشنت ياخد رقم دوره وميعاده، ويعدّل أو يلغي من اللينك بنفسه.</div>
+        <div><b>الشات الذكي بالعامية</b>بيرد من بيانات عيادتك إنت، ولو معندوش الإجابة بيحوّله لرقم العيادة.</div>
+      </div>
+      <div class="dash">
+        <div class="dash-top"><b>لوحة تحكم العيادة</b><span>النهارده</span></div>
+        <div class="stats">
+          <div class="stat"><b>24</b><span>حجز</span></div>
+          <div class="stat"><b>18</b><span>حضر</span></div>
+          <div class="stat"><b>3</b><span>ألغى</span></div>
+          <div class="stat"><b>6</b><span>لسه جاي</span></div>
+        </div>
+        <div class="rows">
+          <div class="row"><span>1 · محمد علي · المهندسين</span><span class="tag">حضر</span></div>
+          <div class="row"><span>2 · سارة محمود · الدقي</span><span class="tag">حضر</span></div>
+          <div class="row"><span>3 · أحمد فتحي · المهندسين</span><span class="tag w">منتظر</span></div>
+          <div class="row"><span>4 · هبة سعيد · مدينة نصر</span><span class="tag w">منتظر</span></div>
+          <div class="row"><span>5 · كريم حسن · الدقي</span><span class="tag w">منتظر</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec3 photo left">
+  <img class="bgimg" src="img/photo-booking.jpg" alt="">
+  <div class="wrap">
+    <div class="glass white">
+      <span class="kicker">عيادتك في جيبك</span>
+      <h2 style="margin-top:.7rem">من موبايلك تشوف <em>حجوزات النهارده</em> وملف أي بيشنت</h2>
+      <p class="sub">وتتابع العيادة وإنت بعيد عنها، وتظبط إعداداتها من أي مكان.</p>
+      <div class="tags"><span>الاستقبال</span><span>المواعيد</span><span>ملف البيشنت</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec6 stmt">
+  <img class="bgimg" src="img/photo-lobby.jpg" alt="">
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="glass black">
+      <span class="kicker">في العيادة</span>
+      <h2>العيادة شغالة من الصبح، والنظام <em>ماسك الدوشة</em></h2>
+      <p class="sub">الاستقبال بيسجّل، والدكتور بينده، والبيشنت شايف دوره على شاشة الانتظار. مفيش حد بيسأل «أنا ورا مين» ولا ورقة بتضيع.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec7 lt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">المميزات الجديدة</span>
+      <h2 style="margin-top:.8rem">اللي زاد في السيستم <em>الشهر ده</em></h2>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k">جديد 01</div><b>الفواتير</b><p>فاتورة لكل بيشنت، تتطبع وتتسجل وتتربط بالدفع، من غير دفتر ولا حساب على الآلة.</p></div>
+      <div class="tile"><div class="k">جديد 02</div><b>المخزون</b><p>اللي في الدرج والرف: أصناف وكميات وتنبيه لما الصنف يخلص، ومعاه صور لملفات المخزون.</p></div>
+      <div class="tile"><div class="k">جديد 03</div><b>الروشتة</b><p>الروشتة بتطلع باسم العيادة ولوغوها وبيانات الدكتور، والدكتور يكتب أو يملي بس.</p></div>
+      <div class="tile"><div class="k">جديد 04</div><b>الملف الطبي</b><p>ملف واحد لكل بيشنت: الشكوى والتشخيص والتقرير والروشتة والتحاليل والأشعة والمرفقات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec9 lt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">التذكير والتنبيهات</span>
+        <h2 style="margin-top:.8rem"><em>مفيش بيشنت</em> بيتهرب من ميعاده</h2>
+        <p class="sub" style="margin-top:.9rem">الرسالة بتطلع من رقم العيادة نفسه، والتنبيه بيوصلك إنت على طول.</p>
+      </div>
+      <div class="msgs">
+        <div class="msg"><div class="top"><span class="ic">✆</span>واتساب العيادة</div><b>تذكير بموعدك بكرة</b><span>الدور 7 · الساعة 6:30 م · فرع المهندسين</span></div>
+        <div class="msg"><div class="top"><span class="ic">◔</span>تنبيه للسكرتيرة</div><b>حجز جديد دلوقتي</b><span>سارة محمود · الدقي · 12:30 م</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec10 photo right">
+  <img class="bgimg" src="img/photo-consult.jpg" alt="">
+  <div class="wrap">
+    <div class="glass wide navy">
+      <span class="kicker">اللي بياخده المشترك</span>
+      <h2 style="margin-top:.6rem">تشترك، تاخد <em>السيستم كامل</em> جاهز على عيادتك</h2>
+      <ul class="glist">
+        <li><b>السيستم نفسه:</b> الحجز بالدور، والشات، ولوحة العيادة، وشاشة الانتظار.</li>
+        <li><b>صفحة عيادتك للبيشنت</b> بلينك تشاركه في الواتساب والماسنجر.</li>
+        <li><b>لوحة التحكم</b> للسكرتيرة والدكاترة: المواعيد والإيراد والملفات.</li>
+        <li><b>إعداد الفروع</b> والبيشنت يختار فرعه وقت الحجز.</li>
+        <li><b>فيديوهات التدريب</b> خطوة بخطوة بالمصري، تفتحها إنت والسكرتيرة وتبدأوا على طول.</li>
+        <li><b>دعم على الواتساب</b> طول ما إنت مشترك.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec12">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">إزاي نبدأ</span>
+      <h2 style="margin-top:.8rem">تبدأ في <em>3 خطوات</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl"><div class="k">الخطوة 1</div><h3>ابعتلنا بيانات عيادتك</h3><p>الاسم والدكاترة والمواعيد على الواتساب.</p></div>
+      <div class="tl"><div class="k">الخطوة 2</div><h3>إحنا نجهزهالك بدالك</h3><p>نظبط صفحة عيادتك والشات واللوحة، والإعداد أول مرة مجانًا.</p></div>
+      <div class="tl"><div class="k">الخطوة 3</div><h3>ابعت اللينك وابدأ استقبل حجوزات</h3><p>خد اللينك وحطه في الواتساب والماسنجر، وفيديوهات تدريب بالمصري توريك كل حاجة.</p></div>
+    </div>
+    <div class="ask">
+      <div>
+        <h3>عايز تعرف السعر؟</h3>
+        <p>السعر على حسب عدد الدكاترة اللي في عيادتك. اكتب سؤالك في التعليقات أو ابعتلنا واتساب، ونقولك الرقم بالظبط على عيادتك.</p>
+      </div>
+      <div class="btns">
+        <a class="btn pri" href="#start">اسأل عن السعر</a>
+        <a class="btn gho demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener">شوف السيستم الأول</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec14 lt">
+  <div class="wrap">
+    <div class="head"><span class="kicker">أسئلة</span><h2 style="margin-top:.8rem">اللي بيسألوه <em>الدكاترة</em></h2></div>
+    <div class="faq">
+      <details open><summary>ينفع لأي تخصص؟</summary><p>أيوه. السيستم عام: بتحدد الدكاترة والتخصصات والمواعيد لعيادتك.</p></details>
+      <details><summary>ينفع أكتر من فرع؟</summary><p>أيوه. كل فرع باسمه وعنوانه وخريطته، والبيشنت يختار الفرع وقت الحجز، وإنت اللي بتحدد عدد الفروع المسموح.</p></details>
+      <details><summary>السعر كام؟</summary><p>بيتحسب على عدد الدكاترة في عيادتك، وبنقولك الرقم بالظبط في التعليقات أو على الواتساب قبل ما تبدأ.</p></details>
+      <details><summary>بيانات البيشنت عند مين؟</summary><p>على إيميل عيادتك إنت، والعيادة هي المسؤولة عنها. إحنا بنوفر الأداة بس ومش بنحتفظ بنسخة.</p></details>
+      <details><summary>محتاج أعمل إيه عشان أبدأ؟</summary><p>تبعتلنا بيانات عيادتك على الواتساب، ونجهزهالك ونديك اللينك.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec15 final" id="start">
+  <div class="wrap">
+    <h2>شوف السيستم شغال <em>على عيادتك</em></h2>
+    <p class="sub">ابعتلنا على الواتساب ونجهزلك عيادتك ونديك اللينك.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="btn gho demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
+    </div>
+    <div class="tryrow">
+      <a class="demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener"><b>عيادة تجريبية</b><span>احجز زي ما البيشنت بيحجز، وشوف الشات.</span></a>
+      <a href="https://www.youtube.com/watch?v=VJ7Xxo-cm0I" target="_blank" rel="noopener"><b>فيديو: الصفحة والحجز للمريض</b><span>الجزء 1 · 4:37 — شرح بالمصري.</span></a>
+      <a href="https://www.youtube.com/watch?v=z0ejIE3ZU10" target="_blank" rel="noopener"><b>لوحة العيادة: الأساسيات</b><span>الجزء 2 · 2:16 — تكملة الشرح.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="lockup"><img src="img/logo-clear.png" alt="LENKX"><small>CLINIC</small></div>
+    <div class="fbrand">سيستم العيادات من <b>LENKX</b></div>
+    <div>© 2026</div>
+    <div class="links"><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="disclaimer.html">إخلاء المسؤولية</a><a href="#" id="shareBtn">شارك الصفحة</a></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA" aria-label="واتساب" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+(function(){
+var R='lenkx_ref',T='lenkx_ref_t',DAYS=60,ref=null;
+function clean(v){return (v||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);}
+try{
+ var q=clean(new URLSearchParams(location.search).get('ref'));
+ if(q){localStorage.setItem(R,q);localStorage.setItem(T,String(Date.now()));}
+ ref=localStorage.getItem(R);
+ var at=parseInt(localStorage.getItem(T)||'0',10);
+ if(ref&&at&&(Date.now()-at)>DAYS*864e5){localStorage.removeItem(R);localStorage.removeItem(T);ref=null;}
+}catch(e){}
+if(ref){
+ try{
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+   var u=new URL(a.href);var t=u.searchParams.get('text')||'';
+   if(t.indexOf('كود')<0){u.searchParams.set('text',t+' | كود: '+ref);a.href=u.toString();}
+  });
+ }catch(e){}
+ try{
+  document.querySelectorAll('a.demo-link').forEach(function(a){
+   var u=new URL(a.href);u.searchParams.set('ref',ref);a.href=u.toString();
+  });
+ }catch(e){}
+}
+function pageUrl(){try{if(ref)return location.origin+location.pathname+'?ref='+ref;}catch(e){}return location.origin+location.pathname;}
+var b=document.getElementById('shareBtn');
+if(b)b.addEventListener('click',function(e){
+ e.preventDefault();
+ var url=pageUrl(),txt='نظام إدارة العيادات من LENKX — حجز ومتابعة ورد تلقائي';
+ if(navigator.share){navigator.share({title:'LENKX CLINIC',text:txt,url:url}).catch(function(){});return;}
+ window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank');
+});
+var wa=document.querySelector('.wa');
+if(wa){
+ var ft=document.querySelector('footer');
+ if(ft&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(x){wa.classList.toggle('ftr',x.isIntersecting)})},{threshold:0}).observe(ft);}
+ var last=window.scrollY,t=null;
+ window.addEventListener('scroll',function(){var y=window.scrollY;
+  if(y>last+8&&y>200){wa.classList.add('hide');}
+  last=y;clearTimeout(t);t=setTimeout(function(){wa.classList.remove('hide');},700);},{passive:true});
+}
+})();
+</script>
+
+
+
+</body>
+</html>
