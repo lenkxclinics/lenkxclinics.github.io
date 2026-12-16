@@ -279,122 +279,6 @@ section.sec8{--sb:#080f1a;--st:rgba(59,130,246,.050);--st2:rgba(59,130,246,0.030
 .sec9{--sb:#06141a;--st:rgba(45,212,191,.050);--st2:rgba(45,212,191,0.030);--sg:rgba(8,26,34,.62);--sg2:rgba(45,212,191,.065);--se:rgba(45,212,191,.18);--sh:rgba(200,238,235,.12);--sk:#8fcabe;--sm:#95a6aa}
 .sec10{--sb:#090c11;--st:rgba(148,163,184,.045);--st2:rgba(148,163,184,0.027);--sg:rgba(12,17,24,.66);--sg2:rgba(148,163,184,.060);--se:rgba(148,163,184,.16);--sh:rgba(215,225,235,.10);--sk:#a6b5c0;--sm:#94a0aa}
 .sec11{--sb:#041215;--st:rgba(34,211,238,.070);--st2:rgba(34,211,238,0.042);--sg:rgba(6,24,29,.64);--sg2:rgba(34,211,238,.085);--se:rgba(34,211,238,.24);--sh:rgba(200,242,250,.13);--sk:#7fd8e6;--sm:#92a6af}
-
-/* ===== hook band: one section per hook, own copy, own visual ===== */
-section.secH{--sk:#25e0d2;--sm:#b9c9dc;--se:rgba(37,224,210,.18);--sg:rgba(255,255,255,.045);
- background:radial-gradient(95% 130% at 88% 0%,rgba(37,224,210,.11),transparent 62%),#071018;
- border-top:1px solid var(--se);padding:4.6rem 0}
-section.secH h2{color:#fff}
-section.secH h2 em{font-style:normal;color:var(--sk);display:block}
-section.secH .kicker{color:var(--sk)}
-section.secH .kicker::before{background:var(--sk)}
-section.secH .sub{color:var(--sm)}
-.hb{display:grid;grid-template-columns:1.12fr .88fr;gap:2.6rem;align-items:center}
-.hb .head{max-width:640px}
-.hb-steps{display:flex;align-items:stretch;justify-content:center;gap:.55rem}
-.hb-step{flex:1 1 0;min-width:0;border:1px solid var(--se);border-radius:14px;
- padding:.95rem .7rem;background:var(--sg);text-align:center}
-.hb-step b{display:block;font-size:.7rem;letter-spacing:.18em;color:var(--sk);margin-bottom:.4rem}
-.hb-step span{display:block;font-size:.93rem;color:#e7f1f5;line-height:1.5}
-.hb-step.on{border-color:rgba(37,224,210,.55);background:rgba(37,224,210,.10);
- box-shadow:0 0 0 1px rgba(37,224,210,.18) inset}
-.hb-step.on span{color:#fff;font-weight:800}
-.hb-arrow{align-self:center;color:var(--sk);opacity:.75;font-size:1.05rem;line-height:1}
-@media(max-width:900px){
- section.secH{padding:3.2rem 0}
- .hb{grid-template-columns:1fr;gap:1.5rem}
- .hb-steps{gap:.4rem}
- .hb-step{padding:.75rem .45rem;border-radius:12px}
- .hb-step span{font-size:.79rem}
- .hb-arrow{font-size:.9rem}
-}
-
-section.secH3{--sk:#25e0d2;--sm:#b9c9dc;--se:rgba(37,224,210,.16);--sg:rgba(255,255,255,.04);
- background:radial-gradient(85% 130% at 10% 100%,rgba(37,224,210,.12),transparent 60%),#050a0f;
- border-top:1px solid var(--se);padding:4.6rem 0}
-section.secH3 h2{color:#fff}
-section.secH3 h2 em{font-style:normal;color:var(--sk);display:block}
-section.secH3 .kicker{color:var(--sk)}
-section.secH3 .kicker::before{background:var(--sk)}
-section.secH3 .sub{color:var(--sm)}
-.hb-night{display:grid;gap:.62rem;border:1px solid var(--se);border-radius:16px;
- padding:1.05rem;background:var(--sg)}
-.nrow{display:flex;align-items:center;gap:.8rem}
-.nrow .t{flex:0 0 auto;min-width:62px;text-align:center;font-size:.73rem;font-weight:800;
- color:var(--sk);border:1px solid var(--se);border-radius:9px;padding:.22rem .3rem;
- font-variant-numeric:tabular-nums}
-.nrow .d{width:8px;height:8px;border-radius:50%;background:var(--sk);opacity:.5;flex:0 0 auto}
-.nrow p{margin:0;font-size:.9rem;color:#dfeaef;line-height:1.55}
-.nrow.on .d{opacity:1;box-shadow:0 0 0 4px rgba(37,224,210,.16)}
-.nrow.on p{color:#fff;font-weight:800}
-@media(max-width:900px){
- section.secH3{padding:3.2rem 0}
- .hb-night{padding:.9rem}
- .nrow p{font-size:.84rem}
- .nrow .t{min-width:56px;font-size:.69rem}
-}
-
-section.secH4{--sk:#25e0d2;--sm:#b9c9dc;--se:rgba(37,224,210,.16);--sg:rgba(255,255,255,.04);
- background:radial-gradient(90% 120% at 50% 110%,rgba(37,224,210,.10),transparent 62%),#061016;
- border-top:1px solid var(--se);padding:4.6rem 0}
-section.secH4 h2{color:#fff}
-section.secH4 h2 em{font-style:normal;color:var(--sk);display:block}
-section.secH4 .kicker{color:var(--sk)}
-section.secH4 .kicker::before{background:var(--sk)}
-section.secH4 .sub{color:var(--sm)}
-.hb-map{position:relative;border:1px solid var(--se);border-radius:18px;padding:1.5rem 1.1rem 1.1rem;
- background:repeating-linear-gradient(0deg,rgba(37,224,210,.06) 0 1px,transparent 1px 44px),
-            repeating-linear-gradient(90deg,rgba(37,224,210,.06) 0 1px,transparent 1px 44px),
-            radial-gradient(70% 80% at 50% 28%,rgba(37,224,210,.13),transparent 66%),#071016;
- display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.1rem;min-height:306px}
-.mpin{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
- background:rgba(37,224,210,.15);border:1px solid rgba(37,224,210,.55);color:#25e0d2;font-size:1.1rem;
- box-shadow:0 0 0 10px rgba(37,224,210,.06),0 0 0 21px rgba(37,224,210,.028)}
-.mpin::after{content:"";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%) rotate(45deg);
- width:12px;height:12px;background:rgba(37,224,210,.15);border-right:1px solid rgba(37,224,210,.55);
- border-bottom:1px solid rgba(37,224,210,.55)}
-.mcard{width:100%;max-width:330px;background:rgba(6,20,26,.94);border:1px solid var(--se);
- border-radius:14px;padding:.85rem .95rem}
-.mrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.mrow b{color:#fff;font-size:.92rem}
-.mstars{color:#25e0d2;letter-spacing:.06em;font-size:.82rem}
-.msub{margin-top:.35rem;font-size:.78rem;color:var(--sm)}
-.msub b{color:#fff;font-size:.92rem}
-.mtags{display:flex;gap:.5rem;margin-top:.7rem}
-.mtag{flex:1 1 0;text-align:center;font-size:.78rem;padding:.42rem .3rem;border-radius:9px;
- border:1px solid var(--se);color:#cfe2e8}
-.mtag.on{background:#25e0d2;color:#04222a;border-color:#25e0d2;font-weight:800}
-@media(max-width:900px){
- section.secH4{padding:3.2rem 0}
- .hb-map{min-height:236px;padding:1.2rem .9rem .9rem}
- .mpin{width:46px;height:46px}
- .mcard{max-width:100%}
-}
-
-section.secH5{--sk:#25e0d2;--sm:#b9c9dc;--se:rgba(37,224,210,.16);--sg:rgba(255,255,255,.04);
- background:radial-gradient(80% 120% at 18% 0%,rgba(37,224,210,.10),transparent 58%),#060d14;
- border-top:1px solid var(--se);padding:4.6rem 0}
-section.secH5 h2{color:#fff}
-section.secH5 h2 em{font-style:normal;color:var(--sk);display:block}
-section.secH5 .kicker{color:var(--sk)}
-section.secH5 .kicker::before{background:var(--sk)}
-section.secH5 .sub{color:var(--sm)}
-.hb-ask{border:1px solid var(--se);border-radius:16px;padding:1.15rem;background:var(--sg);display:grid;gap:.85rem}
-.aq{display:flex;align-items:center;gap:.6rem;border:1px solid rgba(37,224,210,.38);border-radius:12px;
- padding:.72rem .85rem;background:rgba(5,18,24,.92)}
-.aq .mag{color:var(--sk);flex:0 0 auto;display:flex;align-items:center}
-.aq .q{flex:1;font-size:.86rem;color:#eaf4f7}
-.aq .caret{width:2px;height:15px;background:var(--sk);flex:0 0 auto}
-.aqnote{font-size:.72rem;color:var(--sk);letter-spacing:.02em}
-.achips{display:grid;gap:.55rem;margin-top:.1rem}
-.achip{display:flex;align-items:center;gap:.6rem;font-size:.83rem;color:#d7e6ec;line-height:1.5}
-.achip i{width:7px;height:7px;border-radius:50%;background:var(--sk);flex:0 0 auto;opacity:.85}
-@media(max-width:900px){
- section.secH5{padding:3.2rem 0}
- .hb-ask{padding:.95rem}
- .aq .q{font-size:.8rem}
- .achip{font-size:.8rem}
-}
 </style>
 <style>
 /* ===== editorial colour system: each section is its own colour world ===== */
@@ -471,53 +355,6 @@ section[class*="sec"] .vframe::before{background:repeating-linear-gradient(0deg,
 .photo .glass{max-width:680px}
 .photo .glass.narrow{max-width:520px}
 @media(max-width:900px){.photo .wrap{min-height:460px;padding:1.4rem 0 1.6rem}}
-</style>
-<style>
-/* ===== tool tour: real screenshots from the system ===== */
-section.secT{--sb:#eef7fa;--sk:#0b93a3;--sm:#4a6b7a;--se:rgba(12,140,160,.20);
- background:#eef7fa;border-top:1px solid rgba(12,140,160,.20);padding:5.4rem 0 5.8rem;color:#0b2230}
-section.secT h2{color:#0b2230}
-section.secT h2 em{font-style:normal;color:#0b93a3}
-section.secT .kicker{color:#0b93a3}
-section.secT .kicker::before{background:#0b93a3}
-section.secT .sub{color:#4a6b7a}
-.secT .head{max-width:780px}
-.tour{display:flex;flex-direction:column;gap:3.6rem;margin-top:3.4rem}
-.trow{display:grid;grid-template-columns:1.4fr .86fr;gap:2.8rem;align-items:center}
-.trow.flip{grid-template-columns:.86fr 1.4fr}
-.trow.flip .shot{order:2}
-.trow.flip .tinfo{order:1}
-.trow.wide{grid-template-columns:1fr;gap:1.5rem}
-.trow.wide .tinfo{max-width:900px}
-.trow.wide .shot{order:2}
-.shot{position:relative;border-radius:16px;overflow:hidden;background:#fff;
- border:1px solid rgba(12,140,160,.30);box-shadow:0 34px 70px -46px rgba(11,34,48,.62)}
-.shot .bar{display:flex;align-items:center;gap:.5rem;padding:.62rem .95rem;background:#f3f9fb;
- border-bottom:1px solid rgba(12,140,160,.18)}
-.shot .bar i{width:9px;height:9px;border-radius:50%;background:#d3e4eb;display:block;flex:0 0 auto}
-.shot .bar b{margin-inline-start:auto;font-size:.76rem;color:#4a6b7a;font-weight:800;letter-spacing:.02em}
-.shot img{display:block;width:100%;height:auto}
-.tinfo .n{display:inline-block;font-size:.76rem;font-weight:800;color:#0b93a3;letter-spacing:.16em}
-.tinfo h3{margin:.45rem 0 0;font-size:clamp(1.2rem,1.9vw,1.5rem);color:#0b2230;line-height:1.35}
-.tinfo p{margin:.65rem 0 0;color:#4a6b7a;line-height:1.9;font-size:.98rem}
-.tinfo .why{margin-top:1rem;font-size:.9rem;color:#0b2230;background:rgba(12,140,160,.08);
- border:1px solid rgba(12,140,160,.20);border-radius:12px;padding:.6rem .9rem;line-height:1.7}
-.tinfo .why b{color:#0b93a3}
-.zdet{display:none}
-@media(max-width:900px){
- section.secT{padding:3.6rem 0 4rem}
- .tour{gap:2.6rem;margin-top:2.2rem}
- .trow,.trow.flip{grid-template-columns:1fr;gap:1.15rem}
- .trow.flip .shot,.trow.flip .tinfo{order:0}
- .tinfo p{font-size:.95rem}
- /* phone: the full screen goes edge to edge, then a readable crop of the same screen */
- .trow .shot{margin-inline:-4vw;border-radius:0;border-inline:0}
- .trow .zdet{display:block;margin:-1.15rem -4vw 0;background:#fff;
-  border-block:1px solid rgba(12,140,160,.20)}
- .trow .zdet img{display:block;width:100%;height:auto}
- .trow .zdet figcaption{display:block;padding:.55rem .9rem .7rem;text-align:center;
-  font-size:.74rem;font-weight:700;color:#4a6b7a;letter-spacing:.01em}
-}
 </style>
 </head>
 <style>
@@ -821,14 +658,14 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
   <div class="wrap">
     <div>
       <div class="herolock"><img src="img/logo-clear.png" alt="LENKX CLINIC"><small>CLINIC</small></div>
-      <h1>عيادتك على جوجل.<span>والحجز من غير مكالمة</span></h1>
-      <p class="lead">التقييمات بتتجمع في مكان واحد، ونسبة ظهورك على جوجل قدام عينك، والحجز ييجي لوحده من غير مكالمة.</p>
+      <h1>كفاية رد على نفس الأسئلة.<span>عيادتك تتحجز لوحدها</span></h1>
+      <p class="lead">البيشنت يحجز ويعرف دوره وميعاده في ثواني، والشات يرد عليه على طول.</p>
       <div class="cta">
         <a class="btn gho demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
       </div>
       <div class="trust">
-        <span><i></i>تقييمات جوجل بتزيد</span>
-        <span><i></i>حجز من غير مكالمة</span>
+        <span><i></i>إعداد أول مرة مجانًا</span>
+        <span><i></i>من غير اشتراكات توكنز</span>
       </div>
     </div>
 
@@ -859,157 +696,28 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
     </div>
   </div>
 </header>
-<section class="secH">
-  <div class="wrap">
-    <div class="hb">
-      <div class="head">
-        <span class="kicker">مرة واحدة وبس</span>
-        <h2 style="margin-top:.8rem">اظبط السيستم وسيبه. <em>هو هيجيب البيشنت</em></h2>
-        <p class="sub">مرة واحدة في الأول: المواعيد والصفحة والشات. بعد كده مفيش حاجة تتظبط كل يوم. البيشنت بيحجز لوحده، ولينك التقييم جاهز على كل حجز، والصفحة بتفضل شغالة وإنت في الكشف.</p>
-      </div>
-      <div class="hb-steps">
-        <div class="hb-step"><b>1</b><span>تظبطه مرة</span></div>
-        <div class="hb-arrow">←</div>
-        <div class="hb-step"><b>2</b><span>تسيبه</span></div>
-        <div class="hb-arrow">←</div>
-        <div class="hb-step on"><b>3</b><span>الحجز ييجي</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="secH3">
-  <div class="wrap">
-    <div class="hb">
-      <div class="head">
-        <span class="kicker">العيادة مش بتقفل</span>
-        <h2 style="margin-top:.8rem">خليك دايماً أونلاين. <em>البيشنت هيلاقيك</em></h2>
-        <p class="sub">الساعة تلاتة بالليل البيشنت بيسأل ويحجز، والشات بيرد من بيانات عيادتك إنت. إنت نايم، والحجز شغال، والصبح بتلاقي المواعيد مستنياك على اللوحة.</p>
-      </div>
-      <div class="hb-night">
-        <div class="nrow"><span class="t">2:14 ص</span><span class="d"></span><p>بيشنت سأل عن الكشف، والشات رد عليه</p></div>
-        <div class="nrow"><span class="t">2:16 ص</span><span class="d"></span><p>حجز ميعاد بكرة 6:30 م وخد رقم دوره</p></div>
-        <div class="nrow on"><span class="t">7:40 ص</span><span class="d"></span><p>الحجز مستنيك على لوحة العيادة</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="secH4">
-  <div class="wrap">
-    <div class="hb">
-      <div class="head">
-        <span class="kicker">التقييم على الخريطة</span>
-        <h2 style="margin-top:.8rem">تقييمك بيزيد على الخريطة. <em>والبيشنت بيوصلك بسهولة</em></h2>
-        <p class="sub">بعد الزيارة، لينك التقييم موجود على حجز البيشنت، وتبعتهوله بالواتساب ومعاه رسالة جاهزة. والتقييم بيظهر على خريطة جوجل، في نفس المكان اللي الناس بتدور فيه على عيادة. اللي يلاقيك بيدوس اتجاهات ويحجز، من غير ما يسأل حد.</p>
-      </div>
-      <div class="hb-map">
-        <div class="mpin">★</div>
-        <div class="mcard">
-          <div class="mrow"><b>عيادتك</b><span class="mstars">★★★★★</span></div>
-          <div class="msub">تقييمات البيشنت على جوجل</div>
-          <div class="mtags"><span class="mtag">اتجاهات</span><span class="mtag on">احجز</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="secH5">
-  <div class="wrap">
-    <div class="hb">
-      <div class="head">
-        <span class="kicker">قبل ما يخرج من البيت</span>
-        <h2 style="margin-top:.8rem">البيشنت بيسأل قبل ما ييجي. <em>والذكاء الاصطناعي بيرشحك</em></h2>
-        <p class="sub">البيشنت بيسأل ChatGPT أو جوجل: مين أحسن دكتور في الدقي؟ والذكاء الاصطناعي بيدور على أوضح إجابة على النت، واللي إجابته أوضح هو اللي بيتسمى. إحنا بنخلي إجابة عيادتك هي الأوضح: بيانات العيادة صح، وتقييمات حقيقية، وصفحة مكتوبة بنفس الكلمات اللي البيشنت بيسأل بيها.</p>
-      </div>
-      <div class="hb-ask">
-        <div class="aq"><span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.4 15.4 21 21"></path></svg></span><span class="q">مين أحسن دكتور في الدقي؟</span><span class="caret"></span></div>
-        <div class="aqnote">الذكاء الاصطناعي بيدور على أوضح إجابة</div>
-        <div class="achips">
-          <div class="achip"><i></i>بيانات العيادة والتخصص والمواعيد مظبوطة</div>
-          <div class="achip"><i></i>تقييمات حقيقية من البيشنت على جوجل</div>
-          <div class="achip"><i></i>صفحة مكتوبة بالكلمات اللي البيشنت بيسأل بيها</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec2">
   <div class="wrap">
     <div class="head">
-      <span class="kicker">الفيديو الكامل</span>
-      <h2 style="margin-top:.8rem">شوف السيستم شغال <em>من جوّه العيادة</em></h2>
-      <p class="sub">تدريب العيادات — الفيديو الكامل: من أول ما البيشنت يفتح اللينك، للحجز، للوحة العيادة والإعدادات.</p>
+      <span class="kicker">الفيديو الترويجي</span>
+      <h2 style="margin-top:.8rem">شوف عيادتك وهي شغالة <em>في دقيقة ونص</em></h2>
+      <p class="sub">من لحظة ما البيشنت يحجز لحد ما ياخد دوره. من غير شرح طويل.</p>
     </div>
-    <a class="vslot" href="https://www.youtube.com/watch?v=aD9_Oa5zAAs" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
-      <div class="art"><span class="vplay">▶</span><span class="vdur">13:14</span></div>
-      <div class="cap"><span>تدريب العيادات · الفيديو الكامل</span><span>13:14</span></div>
-    </a>
-  </div>
-</section>
-
-<section class="sec11 lt">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">فيديوهات التدريب</span>
-      <h2 style="margin-top:.8rem">إحنا بنعلّمك تستخدمه <em>درس ورا درس</em></h2>
-      <p class="sub">كل حاجة في السيستم ليها فيديو قصير بالمصري، تفتحه وقت ما تحتاجه.</p>
-    </div>
-    <div class="lessons">
-      <a class="lesson" href="https://www.youtube.com/watch?v=VJ7Xxo-cm0I" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">1</span><div><b>الصفحة والحجز للمريض</b><span>الجزء 1 من 4</span></div><span class="dur">4:37</span></a>
-      <a class="lesson" href="https://www.youtube.com/watch?v=z0ejIE3ZU10" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">2</span><div><b>لوحة العيادة: الأساسيات</b><span>الجزء 2 من 4</span></div><span class="dur">2:16</span></a>
-      <a class="lesson" href="https://www.youtube.com/watch?v=FyN5mqMjRA4" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">3</span><div><b>ملفات المرضى والشات والنسخ الاحتياطي</b><span>الجزء 3 من 4</span></div><span class="dur">2:53</span></a>
-      <a class="lesson" href="https://www.youtube.com/watch?v=ewMyqfPaGTY" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">4</span><div><b>الإعدادات والإضافات والختام</b><span>الجزء 4 من 4</span></div><span class="dur">3:29</span></a>
-      <a class="lesson" href="https://www.youtube.com/watch?v=aD9_Oa5zAAs" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="n">5</span><div><b>الفيديو الكامل</b><span>الأربع أجزاء في فيديو واحد</span></div><span class="dur">13:14</span></a>
+    <div class="vslot">
+      <div class="art"><span class="vplay">▶</span><span class="vdur">1:30</span></div>
+      <div class="cap"><span>الفيديو الترويجي للسيستم · من جوّه العيادة</span><span>دقيقة ونص</span></div>
     </div>
   </div>
 </section>
 
-<section class="secT">
+<section class="sec3 photo left">
+  <img class="bgimg" src="img/photo-booking.jpg" alt="">
   <div class="wrap">
-    <div class="head">
-      <span class="kicker">من جوّه السيستم</span>
-      <h2 style="margin-top:.8rem">شوف الأدوات <em>وهي شغالة</em></h2>
-      <p class="sub">صور حقيقية من لوحة العيادة، مش رسومات. كل صورة بتوريك أداة وبتقولك بتوفرلك إيه في يومك.</p>
-    </div>
-    <div class="tour">
-    <div class="trow">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المواعيد</b></div><img src="img/tool-1.webp" alt="شاشة المواعيد من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-1-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-      <div class="tinfo"><span class="n">01</span><h3>المواعيد</h3><p>حجوزات النهارده كلها في جدول واحد، وعدادات فوقه: مؤكد، انتظار، ملغي. ولكل حجز أزرار تذكير واتساب، وملف تقويم، ورابط تقييم.</p><div class="why"><b>ليه يهمك:</b>&nbsp;السكرتيرة مش بتقلّب في دفتر، والبيشنت مش مستني على التليفون.</div></div>
-    </div>
-    <div class="trow flip">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>رقم الدور وشاشة العرض</b></div><img src="img/tool-2.webp" alt="شاشة رقم الدور وشاشة العرض من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-2-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-      <div class="tinfo"><span class="n">02</span><h3>رقم الدور وشاشة العرض</h3><p>شاشة الصالة بتعرض الدور الحالي باسم البيشنت، واللي بعده، وقائمة المستنيين ورا بعض.</p><div class="why"><b>ليه يهمك:</b>&nbsp;مفيش «أنا قبل ده» ولا خناقة على باب الكشف.</div></div>
-    </div>
-    <div class="trow">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>ملف البيشنت</b></div><img src="img/tool-3.webp" alt="شاشة ملف البيشنت من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-3-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-      <div class="tinfo"><span class="n">03</span><h3>ملف البيشنت</h3><p>الشكوى، وتقرير الدكتور، والعلاج في شاشة واحدة، ومنها تطبع التقرير أو الروشتة بمقاس الورق اللي تختاره.</p><div class="why"><b>ليه يهمك:</b>&nbsp;الدكتور بيلاقي الزيارة كلها قدامه، بدل ما يقلّب في ملف ورق.</div></div>
-    </div>
-    <div class="trow flip">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>الروشتة والكشف</b></div><img src="img/tool-4.webp" alt="شاشة الروشتة والكشف من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-4-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-      <div class="tinfo"><span class="n">04</span><h3>الروشتة والكشف</h3><p>الدكتور بيكتب العلاج بالتفصيل، ويختار مقاس الورق (A4، A5، A6، 80mm)، ويطبع الروشتة من نفس الشاشة.</p><div class="why"><b>ليه يهمك:</b>&nbsp;روشتة منظّمة بتحمل اسم العيادة والطبيب، مش ورقة مكتوبة بالإيد.</div></div>
-    </div>
-    <div class="trow">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المخزون</b></div><img src="img/tool-6.webp" alt="شاشة المخزون من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-6-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-      <div class="tinfo"><span class="n">05</span><h3>المخزون</h3><p>كل صنف بكميته وحدّه الأدنى وحالته (متاح / تحت الحد)، وتعديل الكمية بضغطة + أو −.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تعرف الناقص قبل ما يخلص في وسط اليوم.</div></div>
-    </div>
-    <div class="trow wide">
-      <div class="tinfo"><span class="n">06</span><h3>تقييمات جوجل</h3><p>الأداة بتربط العيادة بمكانها على جوجل، ولينك التقييم جاهز على كل حجز تبعته للبيشنت، والتقييمات والتعليقات بتتجمع عشان ترد عليها من مكان واحد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تقييمات جوجل أول حاجة البيشنت الجديد بيبص عليها قبل ما يختار عيادة.</div></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>تقييمات جوجل</b></div><img src="img/tool-7.webp?v=19" alt="شاشة تقييمات جوجل من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-7-side.webp?v=19" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-    </div>
-    <div class="trow flip">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>التذكيرات والواتساب</b></div><img src="img/tool-8.webp" alt="شاشة التذكيرات والواتساب من لوحة العيادة"></div>
-      <figure class="zdet"><img src="img/tool-8-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
-      <div class="tinfo"><span class="n">07</span><h3>التذكيرات والواتساب</h3><p>مواعيد النهارده اللي محتاجة تذكير، وباقي كام دقيقة على كل ميعاد، ومن نفس الصف تبعت واتساب أو تأكيد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;البيشنت مش هينسى الميعاد، والعيادة مش فاضية من غير سبب.</div></div>
-    </div>
+    <div class="glass white">
+      <span class="kicker">عيادتك في جيبك</span>
+      <h2 style="margin-top:.7rem">من موبايلك تشوف <em>حجوزات النهارده</em> وملف أي بيشنت</h2>
+      <p class="sub">وتتابع العيادة وإنت بعيد عنها، وتظبط إعداداتها من أي مكان.</p>
+      <div class="tags"><span>الاستقبال</span><span>المواعيد</span><span>ملف البيشنت</span></div>
     </div>
   </div>
 </section>
@@ -1057,6 +765,21 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
   </div>
 </section>
 
+<section class="sec7 lt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">المميزات الجديدة</span>
+      <h2 style="margin-top:.8rem">اللي زاد في السيستم <em>الشهر ده</em></h2>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k">جديد 01</div><b>الفواتير</b><p>فاتورة لكل بيشنت، تتطبع وتتسجل وتتربط بالدفع، من غير دفتر ولا حساب على الآلة.</p></div>
+      <div class="tile"><div class="k">جديد 02</div><b>المخزون</b><p>اللي في الدرج والرف: أصناف وكميات وتنبيه لما الصنف يخلص، ومعاه صور لملفات المخزون.</p></div>
+      <div class="tile"><div class="k">جديد 03</div><b>الروشتة</b><p>الروشتة بتطلع باسم العيادة ولوغوها وبيانات الدكتور، والدكتور يكتب أو يملي بس.</p></div>
+      <div class="tile"><div class="k">جديد 04</div><b>الملف الطبي</b><p>ملف واحد لكل بيشنت: الشكوى والتشخيص والتقرير والروشتة والتحاليل والأشعة والمرفقات.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec8">
   <div class="wrap">
     <div class="head">
@@ -1090,45 +813,6 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
   </div>
 </section>
 
-<section class="sec3 photo left">
-  <img class="bgimg" src="img/photo-booking.jpg" alt="">
-  <div class="wrap">
-    <div class="glass white">
-      <span class="kicker">عيادتك في جيبك</span>
-      <h2 style="margin-top:.7rem">من موبايلك تشوف <em>حجوزات النهارده</em> وملف أي بيشنت</h2>
-      <p class="sub">وتتابع العيادة وإنت بعيد عنها، وتظبط إعداداتها من أي مكان.</p>
-      <div class="tags"><span>الاستقبال</span><span>المواعيد</span><span>ملف البيشنت</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec6 stmt">
-  <img class="bgimg" src="img/photo-lobby.jpg" alt="">
-  <div class="scrim"></div>
-  <div class="wrap">
-    <div class="glass black">
-      <span class="kicker">في العيادة</span>
-      <h2>العيادة شغالة من الصبح، والنظام <em>ماسك الدوشة</em></h2>
-      <p class="sub">الاستقبال بيسجّل، والدكتور بينده، والبيشنت شايف دوره على شاشة الانتظار. مفيش حد بيسأل «أنا ورا مين» ولا ورقة بتضيع.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec7 lt">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">المميزات الجديدة</span>
-      <h2 style="margin-top:.8rem">اللي زاد في السيستم <em>الشهر ده</em></h2>
-    </div>
-    <div class="tiles">
-      <div class="tile"><div class="k">جديد 01</div><b>الفواتير</b><p>فاتورة لكل بيشنت، تتطبع وتتسجل وتتربط بالدفع، من غير دفتر ولا حساب على الآلة.</p></div>
-      <div class="tile"><div class="k">جديد 02</div><b>المخزون</b><p>اللي في الدرج والرف: أصناف وكميات وتنبيه لما الصنف يخلص، ومعاه صور لملفات المخزون.</p></div>
-      <div class="tile"><div class="k">جديد 03</div><b>الروشتة</b><p>الروشتة بتطلع باسم العيادة ولوغوها وبيانات الدكتور، والدكتور يكتب أو يملي بس.</p></div>
-      <div class="tile"><div class="k">جديد 04</div><b>الملف الطبي</b><p>ملف واحد لكل بيشنت: الشكوى والتشخيص والتقرير والروشتة والتحاليل والأشعة والمرفقات.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="sec9 lt">
   <div class="wrap">
     <div class="split">
@@ -1145,6 +829,112 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
   </div>
 </section>
 
+<section class="sec6 stmt">
+  <img class="bgimg" src="img/photo-lobby.jpg" alt="">
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="glass black">
+      <span class="kicker">في العيادة</span>
+      <h2>العيادة شغالة من الصبح، والنظام <em>ماسك الدوشة</em></h2>
+      <p class="sub">الاستقبال بيسجّل، والدكتور بينده، والبيشنت شايف دوره على شاشة الانتظار. مفيش حد بيسأل «أنا ورا مين» ولا ورقة بتضيع.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== tool tour: real screenshots from the system ===== */
+section.secT{--sb:#eef7fa;--sk:#0b93a3;--sm:#4a6b7a;--se:rgba(12,140,160,.20);
+ background:#eef7fa;border-top:1px solid rgba(12,140,160,.20);padding:5.4rem 0 5.8rem;color:#0b2230}
+section.secT h2{color:#0b2230}
+section.secT h2 em{font-style:normal;color:#0b93a3}
+section.secT .kicker{color:#0b93a3}
+section.secT .kicker::before{background:#0b93a3}
+section.secT .sub{color:#4a6b7a}
+.secT .head{max-width:780px}
+.tour{display:flex;flex-direction:column;gap:3.6rem;margin-top:3.4rem}
+.trow{display:grid;grid-template-columns:1.4fr .86fr;gap:2.8rem;align-items:center}
+.trow.flip{grid-template-columns:.86fr 1.4fr}
+.trow.flip .shot{order:2}
+.trow.flip .tinfo{order:1}
+.trow.wide{grid-template-columns:1fr;gap:1.5rem}
+.trow.wide .tinfo{max-width:900px}
+.trow.wide .shot{order:2}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:#fff;
+ border:1px solid rgba(12,140,160,.30);box-shadow:0 34px 70px -46px rgba(11,34,48,.62)}
+.shot .bar{display:flex;align-items:center;gap:.5rem;padding:.62rem .95rem;background:#f3f9fb;
+ border-bottom:1px solid rgba(12,140,160,.18)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:#d3e4eb;display:block;flex:0 0 auto}
+.shot .bar b{margin-inline-start:auto;font-size:.76rem;color:#4a6b7a;font-weight:800;letter-spacing:.02em}
+.shot img{display:block;width:100%;height:auto}
+.tinfo .n{display:inline-block;font-size:.76rem;font-weight:800;color:#0b93a3;letter-spacing:.16em}
+.tinfo h3{margin:.45rem 0 0;font-size:clamp(1.2rem,1.9vw,1.5rem);color:#0b2230;line-height:1.35}
+.tinfo p{margin:.65rem 0 0;color:#4a6b7a;line-height:1.9;font-size:.98rem}
+.tinfo .why{margin-top:1rem;font-size:.9rem;color:#0b2230;background:rgba(12,140,160,.08);
+ border:1px solid rgba(12,140,160,.20);border-radius:12px;padding:.6rem .9rem;line-height:1.7}
+.tinfo .why b{color:#0b93a3}
+.zdet{display:none}
+@media(max-width:900px){
+ section.secT{padding:3.6rem 0 4rem}
+ .tour{gap:2.6rem;margin-top:2.2rem}
+ .trow,.trow.flip{grid-template-columns:1fr;gap:1.15rem}
+ .trow.flip .shot,.trow.flip .tinfo{order:0}
+ .tinfo p{font-size:.95rem}
+ /* phone: the full screen goes edge to edge, then a readable crop of the same screen */
+ .trow .shot{margin-inline:-4vw;border-radius:0;border-inline:0}
+ .trow .zdet{display:block;margin:-1.15rem -4vw 0;background:#fff;
+  border-block:1px solid rgba(12,140,160,.20)}
+ .trow .zdet img{display:block;width:100%;height:auto}
+ .trow .zdet figcaption{display:block;padding:.55rem .9rem .7rem;text-align:center;
+  font-size:.74rem;font-weight:700;color:#4a6b7a;letter-spacing:.01em}
+}
+</style>
+<section class="secT">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">من جوّه السيستم</span>
+      <h2 style="margin-top:.8rem">شوف الأدوات <em>وهي شغالة</em></h2>
+      <p class="sub">صور حقيقية من لوحة العيادة، مش رسومات. كل صورة بتوريك أداة وبتقولك بتوفرلك إيه في يومك.</p>
+    </div>
+    <div class="tour">
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المواعيد</b></div><img src="img/tool-1.webp" alt="شاشة المواعيد من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-1-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">01</span><h3>المواعيد</h3><p>حجوزات النهارده كلها في جدول واحد، وعدادات فوقه: مؤكد، انتظار، ملغي. ولكل حجز أزرار تذكير واتساب، وملف تقويم، ورابط تقييم.</p><div class="why"><b>ليه يهمك:</b>&nbsp;السكرتيرة مش بتقلّب في دفتر، والبيشنت مش مستني على التليفون.</div></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>رقم الدور وشاشة العرض</b></div><img src="img/tool-2.webp" alt="شاشة رقم الدور وشاشة العرض من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-2-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">02</span><h3>رقم الدور وشاشة العرض</h3><p>شاشة الصالة بتعرض الدور الحالي باسم البيشنت، واللي بعده، وقائمة المستنيين ورا بعض.</p><div class="why"><b>ليه يهمك:</b>&nbsp;مفيش «أنا قبل ده» ولا خناقة على باب الكشف.</div></div>
+    </div>
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>ملف البيشنت</b></div><img src="img/tool-3.webp" alt="شاشة ملف البيشنت من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-3-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">03</span><h3>ملف البيشنت</h3><p>الشكوى، وتقرير الدكتور، والعلاج في شاشة واحدة، ومنها تطبع التقرير أو الروشتة بمقاس الورق اللي تختاره.</p><div class="why"><b>ليه يهمك:</b>&nbsp;الدكتور بيلاقي الزيارة كلها قدامه، بدل ما يقلّب في ملف ورق.</div></div>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>الروشتة والكشف</b></div><img src="img/tool-4.webp" alt="شاشة الروشتة والكشف من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-4-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">04</span><h3>الروشتة والكشف</h3><p>الدكتور بيكتب العلاج بالتفصيل، ويختار مقاس الورق (A4، A5، A6، 80mm)، ويطبع الروشتة من نفس الشاشة.</p><div class="why"><b>ليه يهمك:</b>&nbsp;روشتة منظّمة بتحمل اسم العيادة والطبيب، مش ورقة مكتوبة بالإيد.</div></div>
+    </div>
+    <div class="trow">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>المخزون</b></div><img src="img/tool-6.webp" alt="شاشة المخزون من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-6-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">05</span><h3>المخزون</h3><p>كل صنف بكميته وحدّه الأدنى وحالته (متاح / تحت الحد)، وتعديل الكمية بضغطة + أو −.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تعرف الناقص قبل ما يخلص في وسط اليوم.</div></div>
+    </div>
+    <div class="trow wide">
+      <div class="tinfo"><span class="n">06</span><h3>تقييمات جوجل</h3><p>الأداة بتربط العيادة بمكانها على جوجل، وتطلب من البيشنت يقيّم بعد الزيارة، وتجمع التقييمات والتعليقات عشان ترد عليها من مكان واحد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;تقييمات جوجل أول حاجة البيشنت الجديد بيبص عليها قبل ما يختار عيادة.</div></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>تقييمات جوجل</b></div><img src="img/tool-7.webp" alt="شاشة تقييمات جوجل من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-7-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+    </div>
+    <div class="trow flip">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>التذكيرات والواتساب</b></div><img src="img/tool-8.webp" alt="شاشة التذكيرات والواتساب من لوحة العيادة"></div>
+      <figure class="zdet"><img src="img/tool-8-side.webp" alt="" loading="lazy"><figcaption>مقرّبة من نفس الشاشة</figcaption></figure>
+      <div class="tinfo"><span class="n">07</span><h3>التذكيرات والواتساب</h3><p>مواعيد النهارده اللي محتاجة تذكير، وباقي كام دقيقة على كل ميعاد، ومن نفس الصف تبعت واتساب أو تأكيد.</p><div class="why"><b>ليه يهمك:</b>&nbsp;البيشنت مش هينسى الميعاد، والعيادة مش فاضية من غير سبب.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec10 photo right">
   <img class="bgimg" src="img/photo-consult.jpg" alt="">
   <div class="wrap">
@@ -1156,9 +946,27 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
         <li><b>صفحة عيادتك للبيشنت</b> بلينك تشاركه في الواتساب والماسنجر.</li>
         <li><b>لوحة التحكم</b> للسكرتيرة والدكاترة: المواعيد والإيراد والملفات.</li>
         <li><b>إعداد الفروع</b> والبيشنت يختار فرعه وقت الحجز.</li>
-        <li><b>فيديوهات التدريب</b> خطوة بخطوة بالمصري، تفتحها إنت والسكرتيرة وتبدأوا على طول.</li>
+        <li><b>فيديوهات التدريب</b> خطوة بخطوة بالمصري، والفريق يتفرج ويبدأ.</li>
         <li><b>دعم على الواتساب</b> طول ما إنت مشترك.</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec11 lt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">فيديوهات التدريب</span>
+      <h2 style="margin-top:.8rem">إحنا بنعلّمك تستخدمه <em>درس ورا درس</em></h2>
+      <p class="sub">كل حاجة في السيستم ليها فيديو قصير بالمصري، تفتحه وقت ما تحتاجه.</p>
+    </div>
+    <div class="lessons">
+      <div class="lesson"><span class="n">1</span><div><b>الحجز والدور</b><span>من أول حجز لحد التذكرة</span></div><span class="dur">2:40</span></div>
+      <div class="lesson"><span class="n">2</span><div><b>لوحة العيادة</b><span>الاستقبال والإيراد</span></div><span class="dur">3:10</span></div>
+      <div class="lesson"><span class="n">3</span><div><b>الفواتير</b><span>إصدار وطباعة وربط بالدفع</span></div><span class="dur">2:05</span></div>
+      <div class="lesson"><span class="n">4</span><div><b>المخزون</b><span>أصناف وكميات وتنبيه</span></div><span class="dur">2:20</span></div>
+      <div class="lesson"><span class="n">5</span><div><b>الروشتة والملف الطبي</b><span>من الشكوى للتقرير</span></div><span class="dur">3:35</span></div>
+      <div class="lesson"><span class="n">6</span><div><b>الفروع والإعدادات</b><span>تجهيز العيادة من الأول</span></div><span class="dur">1:55</span></div>
     </div>
   </div>
 </section>
@@ -1210,8 +1018,8 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
     </div>
     <div class="tryrow">
       <a class="demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener"><b>عيادة تجريبية</b><span>احجز زي ما البيشنت بيحجز، وشوف الشات.</span></a>
-      <a href="https://www.youtube.com/watch?v=VJ7Xxo-cm0I" target="_blank" rel="noopener"><b>فيديو: الصفحة والحجز للمريض</b><span>الجزء 1 · 4:37 — شرح بالمصري.</span></a>
-      <a href="https://www.youtube.com/watch?v=z0ejIE3ZU10" target="_blank" rel="noopener"><b>لوحة العيادة: الأساسيات</b><span>الجزء 2 · 2:16 — تكملة الشرح.</span></a>
+      <a href="https://www.youtube.com/watch?v=VJ7Xxo-cm0I" target="_blank" rel="noopener"><b>فيديو: الصفحة والحجز للبيشنت</b><span>شرح بالمصري، بترجمة.</span></a>
+      <a href="https://www.youtube.com/watch?v=z0ejIE3ZU10" target="_blank" rel="noopener"><b>فيديو تدريب 2</b><span>تكملة الشرح خطوة بخطوة.</span></a>
     </div>
   </div>
 </section>
