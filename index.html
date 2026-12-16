@@ -88,6 +88,26 @@ h1 span{display:block;color:var(--cy3)}
 .fc.q{top:4%;left:calc(100% + 2px);transform:translateZ(80px)}
 .fc.n{top:31%;right:calc(100% + 2px);transform:translateZ(110px)}
 .fc.r{top:58%;left:calc(100% + 8px);transform:translateZ(60px)}
+
+/* cinematic 3D phone (v14) */
+.herolock{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;margin-bottom:1.05rem}
+.herolock img{height:42px;width:auto;display:block}
+.herolock small{font-family:'Cinzel',serif;letter-spacing:.44em;font-size:.6rem;color:#fff;border-top:1px solid rgba(255,255,255,.75);margin-top:3px;padding:3px 0 0 .44em}
+.stage{--sc0:1;--scm:1}
+.rigwrap{transform-style:preserve-3d;transform:scale(calc(var(--sc0) * var(--scm)))}
+.rig{transform:rotateY(var(--ry,-17deg)) rotateX(var(--rx,5deg)) translateY(var(--ty,0px));will-change:transform}
+.glow{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px;pointer-events:none;
+ background:radial-gradient(circle,rgba(37,224,210,.32),transparent 62%);filter:blur(14px);transform:translateZ(-150px)}
+.side{position:absolute;top:8px;bottom:8px;width:22px;left:-11px;border-radius:12px;transform:rotateY(-90deg);
+ background:linear-gradient(90deg,#0a1116,#2b3f4c 55%,#0a1116)}
+.phone{border:1px solid rgba(37,224,210,.65);
+ box-shadow:0 0 0 2px #2d4252,0 60px 100px -30px #000,0 0 90px -18px rgba(37,224,210,.65),inset 0 0 14px rgba(255,255,255,.08)}
+.phone::after{animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,100%{opacity:.55;transform:translateX(0)}50%{opacity:1;transform:translateX(-6%)}}
+.phone .screen{gap:5px;padding:10px}
+.phone .turn{padding:5px}
+.phone .go{padding:8px 0}
+@media(prefers-reduced-motion:reduce){.phone::after{animation:none}}
 /* sections */
 section{position:relative;padding:5.5rem 0}
 .band{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 50%,var(--ink) 100%)}
@@ -162,8 +182,10 @@ footer .links a:hover{color:var(--cy3)}
 .ref input{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:.55rem .9rem;font-family:inherit;font-size:.85rem;width:220px}
 .wa{position:fixed;inset-inline-end:18px;bottom:18px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#062a12;font-size:1.4rem;z-index:60;box-shadow:0 12px 30px -10px rgba(0,0,0,.8)}
 @media(max-width:900px){
- .hero .wrap{grid-template-columns:1fr;gap:1rem}
- .stage{height:min(500px,120vw);order:2}
+ .hero{min-height:0;padding:3.4rem 0 1.6rem}
+ .hero .wrap{grid-template-columns:1fr;gap:.4rem}
+ .stage{height:auto;padding:1.5rem 0 .2rem;order:2;--sc0:1.06}
+ .trust{margin-top:1.3rem}
  .rigwrap{width:212px;height:436px}
  .fc{display:none}
  .trust{flex-direction:column;align-items:flex-start;gap:.5rem}
@@ -603,20 +625,45 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
 .wa.hide,.wa.ftr{transform:translateY(120%);opacity:0;pointer-events:none}
 @media(max-width:900px){.wa{width:52px;height:52px;bottom:14px;inset-inline-end:14px}.wa svg{width:26px;height:26px}}
 </style>
+<style>
+/* v15: mobile reads as one centred column from the first section to the last. Desktop rules untouched. */
+@media(max-width:900px){
+ header.hero,section,footer{text-align:center}
+ h1,h2,h3,h4,h5,p,li,dt,dd,blockquote,figcaption,summary,.sub,.lead,.kicker,.trust,.stat,.card,.step,.demo,.tl,.tl .k,.msg,.lesson,.tile,.vslot .cap,.dash-top,.row,.ask,.ask p,.ask h3,.trybar a,.tryrow a,.sec15 .tryrow a,.prow,.dhead div,.br,.num{text-align:center}
+ .hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:center;width:100%}
+ .herolock{align-items:center}
+ .trust{flex-direction:column;align-items:center;gap:.5rem}
+ .cta,.ask .btns,.row,.msg .top,.vslot .cap,.dash-top,footer .fbrand,footer .links{justify-content:center}
+ .ask .btns{justify-self:center;align-items:center}
+ .vslot .cap{flex-direction:column;align-items:center;gap:.2rem}
+ .vslot .cap span{white-space:nowrap}
+ .head,.secT .head,.hero .lead{margin-inline:auto}
+ .prow{grid-template-columns:1fr;justify-items:center}
+ .prow .ic{margin-bottom:.45rem}
+ .lesson{justify-content:center}
+ .lesson .dur{margin-inline-start:.7rem}
+ .glist li,.sec10 .glist li{justify-content:center}
+ .bullets li{padding-inline:1.1rem}
+ .bullets li::before{position:static;display:inline-block;vertical-align:middle;margin-inline-end:.5rem}
+ summary{list-style-position:inside}
+ .tl{padding-inline:0}
+ /* the device screen keeps the app's own alignment */
+ .phone .screen,.phone .screen *{text-align:start}
+ .phone .days i,.phone .svc i,.phone .go,.phone .turn{text-align:center}
+}
+</style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="brandline">سيستم العيادات من <b>LENKX</b></span>
+      <div class="herolock"><img src="img/logo-clear.png" alt="LENKX CLINIC"><small>CLINIC</small></div>
       <h1>كفاية رد على نفس الأسئلة.<span>عيادتك تتحجز لوحدها</span></h1>
       <p class="lead">البيشنت يحجز ويعرف دوره وميعاده في ثواني، والشات يرد عليه على طول.</p>
       <div class="cta">
-        <a class="btn pri" href="#start">ابدأ 15 يوم ببلاش ←</a>
         <a class="btn gho demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
       </div>
       <div class="trust">
-        <span><i></i>15 يوم تجربة مجانية</span>
         <span><i></i>إعداد أول مرة مجانًا</span>
         <span><i></i>من غير اشتراكات توكنز</span>
       </div>
@@ -626,6 +673,8 @@ section.stmt .wrap{position:relative;z-index:2;min-height:520px}
       <div class="floor"></div>
       <div class="rigwrap">
       <div class="rig">
+        <div class="glow"></div>
+        <div class="side"></div>
         <div class="phone">
           <div class="screen">
             <div class="scr-top"><b>عيادة النور</b><span>☰</span></div>
@@ -961,10 +1010,10 @@ section.secT .sub{color:#4a6b7a}
 
 <section class="sec15 final" id="start">
   <div class="wrap">
-    <h2>جرّب <em>15 يوم ببلاش</em>. من غير التزام</h2>
+    <h2>شوف السيستم شغال <em>على عيادتك</em></h2>
     <p class="sub">ابعتلنا على الواتساب ونجهزلك عيادتك ونديك اللينك.</p>
     <div class="cta">
-      <a class="btn pri" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%2015%20%D9%8A%D9%88%D9%85%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="btn pri" href="https://wa.me/201212277742?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%B3%D9%8A%D8%B3%D8%AA%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA" target="_blank" rel="noopener">كلمنا على واتساب</a>
       <a class="btn gho demo-link" href="https://app.lenkx.workers.dev/dash.html?demo=1&amp;cl=demo" target="_blank" rel="noopener">جرب بنفسك تحجز زي البيشنت</a>
     </div>
     <div class="tryrow">
@@ -1026,6 +1075,41 @@ if(wa){
   if(y>last+8&&y>200){wa.classList.add('hide');}
   last=y;clearTimeout(t);t=setTimeout(function(){wa.classList.remove('hide');},700);},{passive:true});
 }
+})();
+</script>
+
+<script>
+(function(){
+  var stage=document.querySelector('.stage'), rig=document.querySelector('.rig');
+  if(!stage||!rig) return;
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ry=-17,rx=5,tRY=-17,tRX=5,t0=performance.now();
+  var base=parseFloat(getComputedStyle(stage).getPropertyValue('--sc0'))||1;
+  stage.addEventListener('pointermove',function(e){
+    var r=stage.getBoundingClientRect();
+    tRY=-17+((e.clientX-r.left)/r.width-.5)*34;
+    tRX=5-((e.clientY-r.top)/r.height-.5)*16;
+  });
+  stage.addEventListener('pointerleave',function(){tRY=-17;tRX=5;});
+  window.addEventListener('deviceorientation',function(e){
+    if(e.gamma==null) return;
+    tRY=-17+Math.max(-26,Math.min(26,e.gamma))*.9;
+    tRX=5+Math.max(-16,Math.min(16,(e.beta||0)-50))*.3;
+  });
+  function loop(t){
+    var idle=rm?0:Math.sin((t-t0)/2200)*4.5;
+    var float=rm?0:Math.sin((t-t0)/3100)*8;
+    ry+=(tRY+idle-ry)*.08; rx+=(tRX-rx)*.08;
+    var r=stage.getBoundingClientRect(), vh=window.innerHeight||1;
+    var p=Math.max(0,Math.min(1,1-(r.top+r.height/2)/vh));
+    var sc=rm?base:base*(1.06-p*0.13);
+    rig.style.setProperty('--ry',ry.toFixed(2)+'deg');
+    rig.style.setProperty('--rx',rx.toFixed(2)+'deg');
+    rig.style.setProperty('--ty',(rm?0:(-p*24+float)).toFixed(1)+'px');
+    stage.style.setProperty('--scm',sc.toFixed(3));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
