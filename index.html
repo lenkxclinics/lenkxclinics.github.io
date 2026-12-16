@@ -472,6 +472,53 @@ section[class*="sec"] .vframe::before{background:repeating-linear-gradient(0deg,
 .photo .glass.narrow{max-width:520px}
 @media(max-width:900px){.photo .wrap{min-height:460px;padding:1.4rem 0 1.6rem}}
 </style>
+<style>
+/* ===== tool tour: real screenshots from the system ===== */
+section.secT{--sb:#eef7fa;--sk:#0b93a3;--sm:#4a6b7a;--se:rgba(12,140,160,.20);
+ background:#eef7fa;border-top:1px solid rgba(12,140,160,.20);padding:5.4rem 0 5.8rem;color:#0b2230}
+section.secT h2{color:#0b2230}
+section.secT h2 em{font-style:normal;color:#0b93a3}
+section.secT .kicker{color:#0b93a3}
+section.secT .kicker::before{background:#0b93a3}
+section.secT .sub{color:#4a6b7a}
+.secT .head{max-width:780px}
+.tour{display:flex;flex-direction:column;gap:3.6rem;margin-top:3.4rem}
+.trow{display:grid;grid-template-columns:1.4fr .86fr;gap:2.8rem;align-items:center}
+.trow.flip{grid-template-columns:.86fr 1.4fr}
+.trow.flip .shot{order:2}
+.trow.flip .tinfo{order:1}
+.trow.wide{grid-template-columns:1fr;gap:1.5rem}
+.trow.wide .tinfo{max-width:900px}
+.trow.wide .shot{order:2}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:#fff;
+ border:1px solid rgba(12,140,160,.30);box-shadow:0 34px 70px -46px rgba(11,34,48,.62)}
+.shot .bar{display:flex;align-items:center;gap:.5rem;padding:.62rem .95rem;background:#f3f9fb;
+ border-bottom:1px solid rgba(12,140,160,.18)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:#d3e4eb;display:block;flex:0 0 auto}
+.shot .bar b{margin-inline-start:auto;font-size:.76rem;color:#4a6b7a;font-weight:800;letter-spacing:.02em}
+.shot img{display:block;width:100%;height:auto}
+.tinfo .n{display:inline-block;font-size:.76rem;font-weight:800;color:#0b93a3;letter-spacing:.16em}
+.tinfo h3{margin:.45rem 0 0;font-size:clamp(1.2rem,1.9vw,1.5rem);color:#0b2230;line-height:1.35}
+.tinfo p{margin:.65rem 0 0;color:#4a6b7a;line-height:1.9;font-size:.98rem}
+.tinfo .why{margin-top:1rem;font-size:.9rem;color:#0b2230;background:rgba(12,140,160,.08);
+ border:1px solid rgba(12,140,160,.20);border-radius:12px;padding:.6rem .9rem;line-height:1.7}
+.tinfo .why b{color:#0b93a3}
+.zdet{display:none}
+@media(max-width:900px){
+ section.secT{padding:3.6rem 0 4rem}
+ .tour{gap:2.6rem;margin-top:2.2rem}
+ .trow,.trow.flip{grid-template-columns:1fr;gap:1.15rem}
+ .trow.flip .shot,.trow.flip .tinfo{order:0}
+ .tinfo p{font-size:.95rem}
+ /* phone: the full screen goes edge to edge, then a readable crop of the same screen */
+ .trow .shot{margin-inline:-4vw;border-radius:0;border-inline:0}
+ .trow .zdet{display:block;margin:-1.15rem -4vw 0;background:#fff;
+  border-block:1px solid rgba(12,140,160,.20)}
+ .trow .zdet img{display:block;width:100%;height:auto}
+ .trow .zdet figcaption{display:block;padding:.55rem .9rem .7rem;text-align:center;
+  font-size:.74rem;font-weight:700;color:#4a6b7a;letter-spacing:.01em}
+}
+</style>
 </head>
 <style>
 /* ===== product-token colour system: light rooms = our light theme, dark rooms = our dark theme ===== */
